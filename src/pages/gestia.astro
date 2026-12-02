@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import '../styles/landing.css';
+import '../styles/sitio.css';
+import '../styles/efectos.css';
 import panel from '../assets/panel.png';
 import ventas from '../assets/ventas.png';
 import cuenta from '../assets/cuenta.png';
@@ -61,6 +63,8 @@ const preguntas = [
   ['¿Sirve para mi rubro?', 'Si vendés productos por unidad o por peso, llevás stock y tenés clientes que te compran a cuenta, Gestia te sirve.'],
   ['¿Puedo probarla antes?', 'Sí. Abrila y vas a ver un comercio de ejemplo con productos, ventas y clientes cargados para que pruebes todo sin miedo.'],
 ];
+const h1a = ['Dejá', 'el', 'cuaderno.'];
+const h1b = ['Tu', 'comercio,', 'en', 'orden.'];
 const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 ---
 <!doctype html>
@@ -81,8 +85,10 @@ const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</sv
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+  <div class="progreso" aria-hidden="true"></div>
   <header class="nav">
     <div class="wrap navin">
       <a class="marca" href={BASE} aria-label="Gestia, inicio"><img src={`${BASE}favicon.svg`} alt="" width="32" height="32"><b>gestia</b></a>
@@ -100,26 +106,30 @@ const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</sv
     <section class="hero">
       <div class="wrap heroin">
         <div class="herotxt">
-          <p class="eyebrow">Sistema de gestión para comercios</p>
-          <h1>Dejá el cuaderno.<br><span>Tu comercio, en orden.</span></h1>
-          <p class="lead">Vendé, cobrá, controlá el stock y llevá el fiado desde la compu o el celular. Sin instalar nada y aunque se corte internet.</p>
-          <div class="ctas">
+          <p class="eyebrow entra" style="--d:0s">Sistema de gestión para comercios</p>
+          <h1>{h1a.map((w, i) => <><span class="w"><span style={`--i:${i}`}>{w}</span></span>{' '}</>)}<br>{h1b.map((w, i) => <><span class="w"><span class="m" style={`--i:${h1a.length + i}`}>{w}</span></span>{' '}</>)}</h1>
+          <p class="lead entra" style="--d:.5s">Vendé, cobrá, controlá el stock y llevá el fiado desde la compu o el celular. Sin instalar nada y aunque se corte internet.</p>
+          <div class="ctas entra" style="--d:.65s">
             <a class="btn pri lg" href={APP}>Probala gratis <Fragment set:html={svg(I.flecha)} /></a>
             <a class="btn ghost lg" href="#funciones">Ver qué hace</a>
           </div>
-          <p class="nota"><Fragment set:html={svg(I.check)} /> Abre con un comercio de ejemplo. No hace falta registrarse.</p>
+          <p class="nota entra" style="--d:.8s"><Fragment set:html={svg(I.check)} /> Abre con un comercio de ejemplo. No hace falta registrarse.</p>
         </div>
         <div class="herovis" aria-hidden="true">
           <div class="pc"><div class="pcbar"><i></i><i></i><i></i></div><Image src={panel} alt="" widths={[720, 1280, 1920]} sizes="(max-width: 980px) 92vw, 640px" loading="eager" /></div>
           <div class="cel"><Image src={mVentas} alt="" widths={[260, 390]} sizes="200px" loading="eager" /></div>
+          <div class="chip c1"><Fragment set:html={svg(I.check)} />Venta cobrada</div>
+          <div class="chip c2"><Fragment set:html={svg(I.nube)} />Anda sin internet</div>
         </div>
       </div>
     </section>
 
     <section class="rubros" aria-label="Rubros">
       <div class="wrap">
-        <p>Pensado para comercios de todos los días</p>
-        <ul>{rubros.map(r => <li>{r}</li>)}</ul>
+        <p>Pensado para comercios de todos los días <span class="solo-lector">{rubros.join(', ')}</span></p>
+        <div class="cinta" aria-hidden="true">
+          <div class="pista">{[0, 1].map(() => <ul>{rubros.map(r => <li>{r}</li>)}</ul>)}</div>
+        </div>
       </div>
     </section>
 
@@ -247,14 +257,7 @@ const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</sv
   </footer>
 
   <script>
-    // aparición suave al bajar; sin animación si el sistema pide reducir movimiento
-    const els = document.querySelectorAll('.rv');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-      els.forEach(e => e.classList.add('in'));
-    } else {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-      els.forEach(e => io.observe(e));
-    }
+    import '../scripts/efectos.ts';
   </script>
 </body>
 </html>
