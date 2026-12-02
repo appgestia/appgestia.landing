@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import '../styles/landing.css';
 import '../styles/sitio.css';
+import '../styles/efectos.css';
 import panel from '../assets/panel.png';
 import ventas from '../assets/ventas.png';
 import mVentas from '../assets/m-ventas.png';
@@ -101,6 +102,8 @@ const preguntas = [
         <div class="herovis vis-centro">
           <div class="pc"><div class="pcbar"><i></i><i></i><i></i></div><Image src={panel} alt="Gestia, uno de nuestros sistemas, en la compu" widths={[720, 1280, 1920]} sizes="(max-width: 980px) 92vw, 960px" loading="eager" /></div>
           <div class="cel"><Image src={mVentas} alt="Gestia en el celular" widths={[260, 390]} sizes="200px" loading="eager" /></div>
+          <div class="chip c1"><Fragment set:html={svg(I.check)} />Presupuesto cerrado</div>
+          <div class="chip c2"><Fragment set:html={svg(I.check)} />Avances cada semana</div>
         </div>
       </div>
     </section>
@@ -204,43 +207,7 @@ const preguntas = [
   </footer>
 
   <script>
-    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const conMouse = matchMedia('(hover: hover) and (pointer: fine)').matches && !quieto;
-
-    // títulos de sección que suben palabra por palabra (el texto queda igual para lectores de pantalla)
-    document.querySelectorAll<HTMLElement>('.tit h2, .pcard h2').forEach(h => {
-      h.classList.add('palabras', 'rv');
-      h.innerHTML = (h.textContent ?? '').trim().split(/\s+/).map((w, i) => `<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ');
-    });
-
-    // aparición suave al bajar
-    const els = document.querySelectorAll('.rv');
-    if (quieto || !('IntersectionObserver' in window)) {
-      els.forEach(e => e.classList.add('in'));
-    } else {
-      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -40px 0px' });
-      els.forEach(e => io.observe(e));
-    }
-
-    if (conMouse) {
-      // botones "magnéticos": siguen un poco al mouse
-      document.querySelectorAll<HTMLElement>('.btn').forEach(b => {
-        b.addEventListener('pointermove', e => {
-          const r = b.getBoundingClientRect();
-          b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 22}px ${((e.clientY - r.top) / r.height - .5) * 14}px`;
-        });
-        b.addEventListener('pointerleave', () => { b.style.translate = ''; });
-      });
-      // las capturas de la portada se inclinan hacia el mouse
-      const hero = document.querySelector<HTMLElement>('.hero')!;
-      const vis = hero.querySelector<HTMLElement>('.vis-centro')!;
-      hero.addEventListener('pointermove', e => {
-        const r = hero.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        vis.style.transform = `perspective(1600px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg)`;
-      });
-      hero.addEventListener('pointerleave', () => { vis.style.transform = ''; });
-    }
+    import '../scripts/efectos.ts';
   </script>
 </body>
 </html>
