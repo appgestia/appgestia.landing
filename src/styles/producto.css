@@ -1,0 +1,47 @@
+/* Página del producto (/gestia): identidad propia, portada clara y recorrido interactivo. */
+
+/* barra: marca el cambio de "sitio de soluciones" a "producto" */
+.pastilla{padding:4px 11px;border-radius:999px;background:#7BE0A51f;border:1px solid #7BE0A544;color:var(--mint);font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.vuelve{font-size:14px;font-weight:500;color:var(--side-muted);text-decoration:none;white-space:nowrap;transition:color .2s ease}
+.vuelve:hover{color:#fff}
+@media (max-width:980px){.vuelve{display:none}}
+@media (max-width:420px){.pastilla{display:none}}
+
+/* portada clara, para que se note que es otra página */
+.hero.prod{background:radial-gradient(#0B2E3318 1px,transparent 1.3px) 0 0/24px 24px,radial-gradient(900px 480px at 92% 0%,#7BE0A545,transparent 60%),radial-gradient(700px 420px at 0% 100%,#0E8F8622,transparent 60%),linear-gradient(180deg,#f8fcfb,#e8f3f0);color:var(--ink)}
+.hero.prod::before{background:radial-gradient(closest-side,#7BE0A577,#7BE0A500)}
+.hero.prod::after{background:radial-gradient(460px circle at var(--hx,70%) var(--hy,30%),#0E8F8618,transparent 70%)}
+.hero.prod h1{color:var(--side)}
+.hero.prod h1 .w>span.m{color:var(--accent)}
+.hero.prod .eyebrow{color:var(--accent)}
+.hero.prod .lead{color:var(--muted)}
+.hero.prod .nota{color:var(--muted)}
+.hero.prod .btn.ghost{color:var(--side);border-color:#0B2E3333}
+.hero.prod .btn.ghost::before{background:#0B2E3314}
+.hero.prod .pc{border-color:#0B2E3322;box-shadow:0 40px 80px -34px #0B2E3399,0 0 0 8px #0B2E3308}
+.hero.prod .cel{box-shadow:0 30px 60px -22px #0B2E3399}
+.hero.prod .chip{border:1px solid var(--line)}
+
+/* recorrido: pestañas que cambian la pantalla (se recorren solas hasta que tocás una) */
+.rec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
+.rtabs{display:grid;gap:8px}
+.rtab{position:relative;overflow:hidden;border:1px solid transparent;border-radius:var(--r);padding:6px 20px;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.rtab.on{background:var(--surface);border-color:var(--line);box-shadow:0 18px 40px -26px #0B2E3355}
+.rhead{display:flex;align-items:center;gap:14px;width:100%;padding:12px 0;background:none;border:0;font:inherit;font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--muted);text-align:left;cursor:pointer;transition:color .3s ease}
+.rtab.on .rhead,.rhead:hover{color:var(--ink)}
+.rhead .fic{margin:0;width:40px;height:40px;font-size:20px}
+.rbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.rbody>div{overflow:hidden;min-height:0}
+.rtab.on .rbody{grid-template-rows:1fr}
+.rbody p{font-size:17px;font-weight:600;margin-bottom:4px}
+.rlista{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:10px;color:var(--muted);font-size:15.5px}
+.rlista li{display:flex;gap:10px}
+.rlista svg{color:#fff;background:var(--accent);border-radius:50%;padding:3px;font-size:19px;margin-top:1px}
+.rtab::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),var(--mint));transform:scaleX(0);transform-origin:left}
+.rtab.on.auto::after{animation:llena 6.5s linear forwards}
+@keyframes llena{to{transform:none}}
+.rframe{border-radius:14px;overflow:hidden;background:#0d2427;border:1px solid var(--line);box-shadow:0 30px 70px -36px #0B2E3399}
+.rstack{display:grid}
+.rstack figure{grid-area:1/1;margin:0;opacity:0;transform:scale(1.03) translateY(12px);transition:opacity .6s ease,transform .9s var(--ease)}
+.rstack figure.on{opacity:1;transform:none}
+@media (max-width:980px){.rec{grid-template-columns:1fr;gap:28px}}

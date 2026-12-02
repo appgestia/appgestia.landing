@@ -64,3 +64,10 @@
 }
 .faqs details{transition:border-color .2s ease,box-shadow .2s ease}
 .faqs details:hover,.faqs details[open]{border-color:#0E8F8655;box-shadow:0 14px 34px -26px #0B2E3366}
+
+/* al pasar de una página a otra (navegadores que lo soportan) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.3s ease both sale}
+::view-transition-new(root){animation:.55s var(--ease) both entra-pag}
+@keyframes sale{to{opacity:0;transform:translateY(-14px)}}
+@keyframes entra-pag{from{opacity:0;transform:translateY(26px)}}

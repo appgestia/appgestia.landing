@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import '../styles/landing.css';
 import '../styles/sitio.css';
 import '../styles/efectos.css';
+import '../styles/producto.css';
 import panel from '../assets/panel.png';
 import ventas from '../assets/ventas.png';
 import cuenta from '../assets/cuenta.png';
@@ -63,6 +64,11 @@ const preguntas = [
   ['¿Sirve para mi rubro?', 'Si vendés productos por unidad o por peso, llevás stock y tenés clientes que te compran a cuenta, Gestia te sirve.'],
   ['¿Puedo probarla antes?', 'Sí. Abrila y vas a ver un comercio de ejemplo con productos, ventas y clientes cargados para que pruebes todo sin miedo.'],
 ];
+const rec = [
+  { ic: 'ventas', t: 'Vender', d: 'Cobrá rápido, aunque haya cola.', img: ventas, alt: 'Pantalla de ventas de Gestia con productos y el detalle de la venta', pts: ['Tocás el producto o escaneás el código, y listo.', 'Para lo que va por peso, elegís 100 g, 250 g o lo que pese.', 'Efectivo, transferencia, débito, crédito, Mercado Pago o a cuenta.'] },
+  { ic: 'clientes', t: 'Fiado y cuenta corriente', d: 'Sabé quién te debe y cuánto, sin buscar en el cuaderno.', img: cuenta, alt: 'Cuenta corriente de un cliente en Gestia con saldo, pagos y movimientos', pts: ['Saldo de cada cliente con sus compras y pagos.', 'Le mandás el resumen por WhatsApp en un clic.', 'Subís el comprobante y el pago se carga solo.'] },
+  { ic: 'reportes', t: 'Reportes', d: 'Números que se entienden.', img: reportes, alt: 'Reportes de Gestia con indicadores de ventas y rentabilidad', pts: ['Ventas, costo y ganancia real del período que elijas.', 'Qué productos te dejan más y cuáles no rotan.', 'Cuánta plata tenés parada en mercadería.'] },
+];
 const h1a = ['Dejá', 'el', 'cuaderno.'];
 const h1b = ['Tu', 'comercio,', 'en', 'orden.'];
 const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -92,6 +98,8 @@ const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</sv
   <header class="nav">
     <div class="wrap navin">
       <a class="marca" href={BASE} aria-label="Gestia, inicio"><img src={`${BASE}favicon.svg`} alt="" width="32" height="32"><b>gestia</b></a>
+      <span class="pastilla">Para comercios</span>
+      <a class="vuelve" href={BASE}>← Todas las soluciones</a>
       <nav aria-label="Secciones">
         <a href="#funciones">Funciones</a>
         <a href="#ventajas">Ventajas</a>
@@ -103,7 +111,7 @@ const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</sv
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero prod">
       <div class="wrap heroin">
         <div class="herotxt">
           <p class="eyebrow entra" style="--d:0s">Sistema de gestión para comercios</p>
@@ -148,50 +156,32 @@ const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</sv
       </div>
     </section>
 
-    <section class="sec alt">
-      <div class="wrap show rv">
-        <div class="showtxt">
-          <p class="eyebrow">Vender</p>
-          <h2>Cobrá rápido, aunque haya cola</h2>
-          <ul class="lista">
-            <li><Fragment set:html={svg(I.check)} />Tocás el producto o escaneás el código, y listo.</li>
-            <li><Fragment set:html={svg(I.check)} />Para lo que va por peso, elegís 100 g, 250 g o lo que pese.</li>
-            <li><Fragment set:html={svg(I.check)} />Efectivo, transferencia, débito, crédito, Mercado Pago o a cuenta.</li>
-            <li><Fragment set:html={svg(I.check)} />Avisa cuando algo se está por agotar.</li>
-          </ul>
+    <section class="sec alt" id="recorrido">
+      <div class="wrap">
+        <div class="tit">
+          <p class="eyebrow">Recorrido</p>
+          <h2>Mirá Gestia por dentro</h2>
+          <p>Tocá cada parte para ver cómo se usa.</p>
         </div>
-        <div class="shot"><Image src={ventas} alt="Pantalla de ventas de Gestia con productos y el detalle de la venta" widths={[720, 1280, 1920]} sizes="(max-width: 980px) 92vw, 620px" /></div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="wrap show inv rv">
-        <div class="showtxt">
-          <p class="eyebrow">Cuenta corriente</p>
-          <h2>Sabé quién te debe y cuánto, sin buscar en el cuaderno</h2>
-          <ul class="lista">
-            <li><Fragment set:html={svg(I.check)} />Saldo de cada cliente con sus compras y pagos.</li>
-            <li><Fragment set:html={svg(I.check)} />Cierres por semana, quincena o mes, como trabajes vos.</li>
-            <li><Fragment set:html={svg(I.check)} />Le mandás el resumen por WhatsApp en un clic.</li>
-            <li><Fragment set:html={svg(I.check)} />Subís el comprobante de la transferencia y el pago se carga solo.</li>
-          </ul>
+        <div class="rec">
+          <div class="rtabs">
+            {rec.map(r => (
+              <div class="rtab">
+                <button type="button" class="rhead" aria-expanded="false"><span class="fic" set:html={svg(I[r.ic as keyof typeof I])} />{r.t}</button>
+                <div class="rbody"><div>
+                  <p>{r.d}</p>
+                  <ul class="rlista">{r.pts.map(x => <li><Fragment set:html={svg(I.check)} />{x}</li>)}</ul>
+                </div></div>
+              </div>
+            ))}
+          </div>
+          <div class="rframe">
+            <div class="pcbar"><i></i><i></i><i></i></div>
+            <div class="rstack">
+              {rec.map(r => <figure><Image src={r.img} alt={r.alt} widths={[720, 1280, 1920]} sizes="(max-width: 980px) 92vw, 680px" /></figure>)}
+            </div>
+          </div>
         </div>
-        <div class="shot"><Image src={cuenta} alt="Cuenta corriente de un cliente en Gestia con saldo, pagos y movimientos" widths={[720, 1280, 1920]} sizes="(max-width: 980px) 92vw, 620px" /></div>
-      </div>
-    </section>
-
-    <section class="sec alt">
-      <div class="wrap show rv">
-        <div class="showtxt">
-          <p class="eyebrow">Reportes</p>
-          <h2>Números que se entienden</h2>
-          <ul class="lista">
-            <li><Fragment set:html={svg(I.check)} />Ventas, costo y ganancia real del período que elijas.</li>
-            <li><Fragment set:html={svg(I.check)} />Qué productos te dejan más y cuáles no rotan.</li>
-            <li><Fragment set:html={svg(I.check)} />Cuánta plata tenés parada en mercadería.</li>
-          </ul>
-        </div>
-        <div class="shot"><Image src={reportes} alt="Reportes de Gestia con indicadores de ventas y rentabilidad" widths={[720, 1280, 1920]} sizes="(max-width: 980px) 92vw, 620px" /></div>
       </div>
     </section>
 
@@ -258,6 +248,7 @@ const svg = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</sv
 
   <script>
     import '../scripts/efectos.ts';
+    import '../scripts/recorrido.ts';
   </script>
 </body>
 </html>
