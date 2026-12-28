@@ -32,13 +32,16 @@ svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-lin
 
 /* barra superior */
 .nav{position:sticky;top:0;z-index:20;background:#0B2E33e6;backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #ffffff14;color:var(--side-ink)}
-.site-theme .navin{display:flex;align-items:center;gap:clamp(10px,1.2vw,16px);height:64px}
+.navin{display:flex;align-items:center;gap:28px;height:64px}
+.site-theme .navin{gap:clamp(10px,1.2vw,16px)}
 .site-theme .navin>.marca,.site-theme .navin>.pastilla,.site-theme .navin>.vuelve,.site-theme .navin>.btn{flex:none}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
 .marca img{border-radius:9px}
 .marca b{font-size:21px;font-weight:700;letter-spacing:-.03em}
-.site-theme .nav nav{display:flex;flex:none;gap:clamp(10px,1.2vw,16px);margin-left:auto}
-.site-theme .nav nav a{text-decoration:none;color:var(--side-muted);font-weight:500;font-size:15px;white-space:nowrap}
+.nav nav{display:flex;gap:24px;margin-left:auto}
+.site-theme .nav nav{flex:none;gap:clamp(10px,1.2vw,16px)}
+.nav nav a{text-decoration:none;color:var(--side-muted);font-weight:500;font-size:15px}
+.site-theme .nav nav a{white-space:nowrap}
 .nav nav a:hover{color:#fff}
 
 /* portada */
