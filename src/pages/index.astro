@@ -4,7 +4,6 @@ import '../styles/landing.css';
 import '../styles/sitio.css';
 import '../styles/efectos.css';
 import panel from '../assets/panel.png';
-import ventas from '../assets/ventas.png';
 import mVentas from '../assets/m-ventas.png';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -23,6 +22,9 @@ const I = {
   celu: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
   rayo: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   reportes: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  crm: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
+  servicios: '<path d="M14 7 17 4l3 3-3 3M5 19l9-9M4 5l4-1 4 4-1 4-4 1-4-4z"/>',
+  logistica: '<path d="m3 7 9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   flecha: '<path d="M5 12h14M13 6l6 6-6 6"/>',
 };
@@ -46,6 +48,45 @@ const pasos = [
 
 const h1 = ['Software', 'que', 'hace', 'crecer', 'tu', 'negocio.'];
 const rubros = ['Comercios', 'Consultorios', 'Gastronomía', 'Distribuidoras', 'Estudios profesionales', 'Educación', 'Servicios', 'Talleres'];
+
+const productos = [
+  {
+    icon: 'tienda',
+    categoria: 'Para comercios',
+    nombre: 'Gestia',
+    descripcion: 'Ventas, stock, caja y cuentas corrientes en un sistema simple para el día a día.',
+    incluye: ['Ventas y stock', 'Caja y fiado', 'Compras y reportes'],
+    pagina: `${BASE}gestia/`,
+    demo: APP,
+  },
+  {
+    icon: 'crm',
+    categoria: 'Gestión comercial',
+    nombre: 'Trato CRM',
+    descripcion: 'Clientes, oportunidades y seguimiento comercial conectados para que nada quede sin próximo paso.',
+    incluye: ['Clientes y contactos', 'Embudo de ventas', 'Actividades y presupuestos'],
+    pagina: `${BASE}crm-comercial/`,
+    demo: 'https://appgestia.github.io/CRM-Comercial/',
+  },
+  {
+    icon: 'servicios',
+    categoria: 'Servicios técnicos',
+    nombre: 'Servia',
+    descripcion: 'Órdenes de trabajo, equipos y técnicos con presupuestos, repuestos y cobros en el mismo lugar.',
+    incluye: ['Órdenes de trabajo', 'Técnicos y equipos', 'Inventario y caja'],
+    pagina: `${BASE}gestion-servicios/`,
+    demo: 'https://appgestia.github.io/Gestion-Servicios/',
+  },
+  {
+    icon: 'logistica',
+    categoria: 'Logística y depósitos',
+    nombre: 'Almacén360',
+    descripcion: 'Stock por depósito, compras, preparación de pedidos y transferencias con sus movimientos.',
+    incluye: ['Depósitos y stock', 'Pedidos y transferencias', 'Inventario y movimientos'],
+    pagina: `${BASE}logistica-deposito/`,
+    demo: 'https://appgestia.github.io/Logistica-Deposito/',
+  },
+];
 
 const preguntas = [
   ['¿Cuánto cuesta un proyecto?', 'Depende de lo que necesites. Después de la primera charla te pasamos un presupuesto cerrado, sin sorpresas.'],
@@ -137,21 +178,31 @@ const preguntas = [
     </section>
 
     <section class="sec alt" id="productos">
-      <div class="wrap show">
-        <div class="showtxt">
-          <p class="eyebrow">Producto propio</p>
-          <h2>Gestia para comercios.</h2>
-          <ul class="lista">
-            <li><Fragment set:html={svg(I.check)} />Ventas, stock y fiado en un solo lugar</li>
-            <li><Fragment set:html={svg(I.check)} />Funciona en la compu o el celular, sin instalar nada</li>
-            <li><Fragment set:html={svg(I.check)} />Sigue andando aunque se corte internet</li>
-          </ul>
-          <div class="ctas">
-            <a class="btn pri" href={`${BASE}gestia/`}>Conocé Gestia <Fragment set:html={svg(I.flecha)} /></a>
-            <a class="btn sec-link" href={APP}>Probala gratis</a>
-          </div>
+      <div class="wrap">
+        <div class="tit">
+          <p class="eyebrow">Proyectos</p>
+          <h2>Elegí el sistema para tu trabajo</h2>
+          <p>Conocé qué resuelve cada uno y probalo con datos de ejemplo.</p>
         </div>
-        <div class="shot"><Image src={ventas} alt="Pantalla de ventas de Gestia con productos y el detalle de la venta" widths={[720, 1280, 1920]} sizes="(max-width: 980px) 92vw, 640px" /></div>
+        <div class="productos-grid">
+          {productos.map((producto) => (
+            <article class="producto-card">
+              <div class="producto-top">
+                <span class="fic" set:html={svg(I[producto.icon as keyof typeof I])} />
+                <span class="producto-categoria">{producto.categoria}</span>
+              </div>
+              <h3>{producto.nombre}</h3>
+              <p>{producto.descripcion}</p>
+              <ul>
+                {producto.incluye.map((item) => <li><Fragment set:html={svg(I.check)} />{item}</li>)}
+              </ul>
+              <div class="producto-acciones">
+                <a class="btn pri" href={producto.pagina}>Conocé el sistema <Fragment set:html={svg(I.flecha)} /></a>
+                <a class="btn sec-link" href={producto.demo} target="_blank" rel="noopener noreferrer">Probar demo</a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -203,6 +254,9 @@ const preguntas = [
       <a class="marca" href={BASE}><img src={`${BASE}favicon.svg`} alt="" width="28" height="28"><b>gestia</b></a>
       <p>Software a medida para pymes y comercios.</p>
       <a href={`${BASE}gestia/`}>Gestia para comercios</a>
+      <a href={`${BASE}crm-comercial/`}>Trato CRM</a>
+      <a href={`${BASE}gestion-servicios/`}>Servia</a>
+      <a href={`${BASE}logistica-deposito/`}>Almacén360</a>
     </div>
   </footer>
 
@@ -211,3 +265,26 @@ const preguntas = [
   </script>
 </body>
 </html>
+
+<style>
+  .productos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .producto-card { display: flex; flex-direction: column; min-height: 100%; padding: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .producto-card:hover { transform: translateY(-3px); border-color: #0E8F8655; box-shadow: 0 18px 40px -24px #0B2E3355; }
+  .producto-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .producto-top .fic { margin: 0; }
+  .producto-categoria { padding: 5px 11px; border-radius: 999px; background: var(--soft); color: var(--muted); font-size: 12px; font-weight: 700; }
+  .producto-card h3 { margin-bottom: 9px; font-size: 23px; font-weight: 800; }
+  .producto-card>p { min-height: 3.2em; color: var(--muted); font-size: 15.5px; }
+  .producto-card ul { display: grid; gap: 9px; margin: 20px 0 24px; padding: 0; list-style: none; }
+  .producto-card li { display: flex; align-items: center; gap: 9px; font-size: 14.5px; }
+  .producto-card li svg { width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: var(--accent); color: #fff; }
+  .producto-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+  .producto-acciones .btn { font-size: 14px; }
+  .producto-acciones .sec-link { border-color: #0E8F8655; color: var(--accent); }
+  @media (max-width: 720px) {
+    .productos-grid { grid-template-columns: 1fr; gap: 12px; }
+    .producto-card { padding: 20px; }
+    .producto-card>p { min-height: 0; }
+    .producto-acciones .btn { flex: 1 1 100%; }
+  }
+</style>

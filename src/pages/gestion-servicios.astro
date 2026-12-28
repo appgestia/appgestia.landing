@@ -1,0 +1,34 @@
+---
+import Producto from '../components/Producto.astro';
+const appName = 'Servia';
+const title = 'Servia · Órdenes de trabajo y gestión de servicios';
+const description = 'Conocé Servia: administra órdenes de trabajo, clientes, equipos, técnicos, presupuestos, inventario y caja con una demo interactiva.';
+const modules = [
+  { icon: 'orden', title: 'Órdenes de trabajo', description: 'Registrá cada pedido, su estado, diagnóstico y resolución.' },
+  { icon: 'clientes', title: 'Clientes y equipos', description: 'Vinculá el historial de servicio con cada cliente y equipo.' },
+  { icon: 'equipo', title: 'Técnicos y horas', description: 'Asigná responsables y registrá el tiempo de trabajo.' },
+  { icon: 'presupuesto', title: 'Presupuestos', description: 'Armá presupuestos y convertí una aprobación en una orden.' },
+  { icon: 'inventario', title: 'Repuestos e inventario', description: 'Controlá materiales usados y movimientos de stock.' },
+  { icon: 'caja', title: 'Caja y reportes', description: 'Registrá cobros, gastos y revisá el rendimiento del servicio.' },
+];
+const benefits = [
+  { icon: 'check', title: 'Ordená los trabajos', description: 'Tené el estado y el historial de cada orden a mano.' },
+  { icon: 'check', title: 'Conectá tareas y materiales', description: 'Registrá horas de técnicos y repuestos usados en cada servicio.' },
+  { icon: 'check', title: 'Explorá con datos de ejemplo', description: 'La demo ya trae clientes, equipos y órdenes ficticias.' },
+  { icon: 'check', title: 'Probalo en el navegador', description: 'Sin instalar programas ni crear una cuenta.' },
+];
+---
+<Producto
+  appName={appName}
+  category="Gestión de servicios técnicos"
+  title={title}
+  description={description}
+  canonical="https://appgestia.github.io/appgestia.landing/gestion-servicios/"
+  headline={['Del', 'pedido', 'al', 'trabajo', 'terminado.']}
+  accentWord="terminado."
+  lead="Organizá clientes, equipos, técnicos y órdenes de trabajo en un mismo sistema de gestión."
+  demoUrl="https://appgestia.github.io/Gestion-Servicios/"
+  modules={modules}
+  benefits={benefits}
+  demoNote="Recorré las órdenes, equipos y presupuestos con datos ficticios y probá los flujos principales."
+/>

@@ -1,0 +1,34 @@
+---
+import Producto from '../components/Producto.astro';
+const appName = 'Almacén360';
+const title = 'Almacén360 · Stock, depósitos y operaciones logísticas';
+const description = 'Conocé Almacén360: gestión de depósitos, inventario, compras, pedidos de salida, transferencias y movimientos con una demo interactiva.';
+const modules = [
+  { icon: 'ubicacion', title: 'Depósitos y ubicaciones', description: 'Organizá sedes, sectores y lugares de almacenamiento.' },
+  { icon: 'inventario', title: 'Productos y stock', description: 'Consultá existencias y niveles por depósito.' },
+  { icon: 'flujo', title: 'Compras y recepción', description: 'Registrá compras y entradas de mercadería.' },
+  { icon: 'camion', title: 'Pedidos de salida', description: 'Prepará pedidos, recolectá productos y registrá despachos.' },
+  { icon: 'traslado', title: 'Transferencias', description: 'Mové stock entre depósitos y seguí su recepción.' },
+  { icon: 'reporte', title: 'Inventario y movimientos', description: 'Hacé recuentos y revisá el historial de stock.' },
+];
+const benefits = [
+  { icon: 'check', title: 'Stock con trazabilidad', description: 'Los cambios de existencias quedan asociados a movimientos.' },
+  { icon: 'check', title: 'Operaciones conectadas', description: 'Compras, pedidos, transferencias y depósitos comparten el inventario.' },
+  { icon: 'check', title: 'Demo lista para recorrer', description: 'Se carga con productos y movimientos de muestra.' },
+  { icon: 'check', title: 'Sin instalación', description: 'Probalo desde el navegador en compu o celular.' },
+];
+---
+<Producto
+  appName={appName}
+  category="Logística y depósitos"
+  title={title}
+  description={description}
+  canonical="https://appgestia.github.io/appgestia.landing/logistica-deposito/"
+  headline={['Todo', 'el', 'depósito,', 'bajo', 'control.']}
+  accentWord="control."
+  lead="Unificá existencias, compras, preparación de pedidos y transferencias para seguir cada movimiento."
+  demoUrl="https://appgestia.github.io/Logistica-Deposito/"
+  modules={modules}
+  benefits={benefits}
+  demoNote="Explorá depósitos, inventario y movimientos con el conjunto de datos de ejemplo."
+/>
