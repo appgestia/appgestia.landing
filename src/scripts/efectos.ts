@@ -37,6 +37,8 @@ const projectColors: Record<string, string> = {
 const projectViews = [...document.querySelectorAll<HTMLElement>('[data-project-view]')];
 const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 const hero = document.querySelector<HTMLElement>('.hero');
+const previousProject = document.querySelector<HTMLButtonElement>('[data-project-previous]');
+const nextProject = document.querySelector<HTMLButtonElement>('[data-project-next]');
 let activeProjectIndex = projectViews.findIndex(view => view.classList.contains('is-active'));
 if (activeProjectIndex < 0 && projectViews.length) activeProjectIndex = 0;
 let projectRotation: number | undefined;
@@ -73,11 +75,18 @@ const startProjectRotation = () => {
   if (projectViews.length < 2 || document.hidden || hero?.matches(':hover') || (hero && hero.contains(document.activeElement))) return;
   projectRotation = window.setInterval(() => {
     activateProject((activeProjectIndex + 1) % projectViews.length);
-  }, 7000);
+  }, 14000);
 };
 
 if (projectViews.length > 1) {
   activateProject(activeProjectIndex);
+  const moveProject = (direction: -1 | 1) => {
+    stopProjectRotation();
+    activateProject((activeProjectIndex + direction + projectViews.length) % projectViews.length);
+    startProjectRotation();
+  };
+  previousProject?.addEventListener('click', () => moveProject(-1));
+  nextProject?.addEventListener('click', () => moveProject(1));
   hero?.addEventListener('pointerenter', stopProjectRotation);
   hero?.addEventListener('pointerleave', startProjectRotation);
   hero?.addEventListener('focusin', stopProjectRotation);
