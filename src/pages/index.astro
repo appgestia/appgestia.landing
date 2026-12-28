@@ -158,17 +158,10 @@ const preguntas = [
           <a class="btn pri lg" href={CONTACTO}>Contanos tu idea <Fragment set:html={svg(I.flecha)} /></a>
           <a class="btn ghost lg" href="#soluciones">Ver soluciones</a>
         </div>
-        <div class="hero-project-picker entra" role="group" aria-label="Elegí un proyecto para ver su vista" style="--d:.75s">
-          {productos.map((producto, i) => (
-            <button type="button" class="hero-project-choice" data-project-select={producto.id} aria-pressed={i === 0 ? 'true' : 'false'}>
-              <Fragment set:html={svg(I[producto.icon as keyof typeof I])} />
-              {producto.nombre}
-            </button>
-          ))}
-        </div>
         <div class="herovis vis-centro">
           {productos.map((producto, i) => (
-            <div class="hero-project-view" data-project-view={producto.id} hidden={i !== 0}>
+            <div class={i === 0 ? 'hero-project-view is-active' : 'hero-project-view'} data-project-view={producto.id} data-project-name={producto.nombre} data-project-category={producto.categoria} aria-hidden={i === 0 ? 'false' : 'true'}>
+              <p class="hero-project-caption"><strong>{producto.nombre}</strong><span>{producto.categoria}</span></p>
               <div class="pc"><div class="pcbar"><i></i><i></i><i></i></div><Image src={producto.desktopPreview} alt={`Panel de gestión de ${producto.nombre}`} widths={[720, 1248]} sizes="(max-width: 980px) 92vw, 960px" loading="eager" /></div>
               <div class="cel"><Image src={producto.mobilePreview} alt={`${producto.nombre} en el celular`} widths={[260, 390]} sizes="200px" loading="eager" /></div>
               {producto.incluye.slice(0, 2).map((cartel, index) => (
@@ -302,12 +295,12 @@ const preguntas = [
 </html>
 
 <style>
-  .hero-project-picker { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 24px auto 0; }
-  .hero-project-choice { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 14px; border: 1px solid #ffffff30; border-radius: 999px; background: #ffffff0a; color: var(--side-muted); font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
-  .hero-project-choice svg { width: 17px; height: 17px; }
-  .hero-project-choice:hover { transform: translateY(-2px); color: var(--side-ink); border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
-  .hero-project-choice[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 8px 24px -12px var(--accent); }
-  .hero-project-view[hidden] { display: none; }
+  .herovis { display: grid; padding-bottom: 0; }
+  .hero-project-view { position: relative; grid-area: 1 / 1; padding-bottom: 40px; visibility: hidden; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .8s var(--ease), transform .8s var(--ease), visibility 0s linear .8s; }
+  .hero-project-view.is-active { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
+  .hero-project-caption { position: absolute; z-index: 3; top: -34px; left: 4px; display: flex; align-items: center; gap: 10px; color: var(--side-muted); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .hero-project-caption strong { color: var(--mint); }
+  .hero-project-caption span { opacity: .8; }
   .productos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .producto-card { display: flex; flex-direction: column; min-height: 100%; padding: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
   .producto-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--side) 35%, transparent); }
@@ -323,8 +316,7 @@ const preguntas = [
   .producto-acciones .btn { font-size: 14px; }
   .producto-acciones .sec-link { border-color: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--accent); }
   @media (max-width: 720px) {
-    .hero-project-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
-    .hero-project-choice { justify-content: center; padding-inline: 8px; font-size: 13px; }
+    .hero-project-caption { top: -28px; left: 0; font-size: 11px; }
     .productos-grid { grid-template-columns: 1fr; gap: 12px; }
     .producto-card { padding: 20px; }
     .producto-card>p { min-height: 0; }

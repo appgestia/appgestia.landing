@@ -34,24 +34,60 @@ const projectColors: Record<string, string> = {
   servia: '#2C1A48',
   almacen360: '#38251A',
 };
-const projectButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-project-select]')];
 const projectViews = [...document.querySelectorAll<HTMLElement>('[data-project-view]')];
 const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+const hero = document.querySelector<HTMLElement>('.hero');
+let activeProjectIndex = projectViews.findIndex(view => view.classList.contains('is-active'));
+if (activeProjectIndex < 0 && projectViews.length) activeProjectIndex = 0;
+let projectRotation: number | undefined;
 
-projectButtons.forEach(button => button.addEventListener('click', () => {
-  const project = button.dataset.projectSelect;
+const stopProjectRotation = () => {
+  if (projectRotation !== undefined) {
+    clearInterval(projectRotation);
+    projectRotation = undefined;
+  }
+};
+
+const activateProject = (index: number) => {
+  const view = projectViews[index];
+  const project = view?.dataset.projectView;
   const color = project ? projectColors[project] : undefined;
-  const view = projectViews.find(candidate => candidate.dataset.projectView === project);
-  if (!project || !color || !view) {
-    console.error('No se pudo cambiar el proyecto destacado: falta su tema o su vista.');
+  if (!project || !color) {
+    console.error('No se pudo mostrar el proyecto destacado: falta su tema o su vista.');
+    stopProjectRotation();
     return;
   }
 
+  projectViews.forEach((candidate, candidateIndex) => {
+    const active = candidateIndex === index;
+    candidate.classList.toggle('is-active', active);
+    candidate.setAttribute('aria-hidden', String(!active));
+  });
   document.documentElement.dataset.project = project;
-  projectButtons.forEach(candidate => candidate.setAttribute('aria-pressed', String(candidate === button)));
-  projectViews.forEach(candidate => { candidate.hidden = candidate !== view; });
   themeColorMeta?.setAttribute('content', color);
-}));
+  activeProjectIndex = index;
+};
+
+const startProjectRotation = () => {
+  stopProjectRotation();
+  if (projectViews.length < 2 || document.hidden || hero?.matches(':hover') || (hero && hero.contains(document.activeElement))) return;
+  projectRotation = window.setInterval(() => {
+    activateProject((activeProjectIndex + 1) % projectViews.length);
+  }, 7000);
+};
+
+if (projectViews.length > 1) {
+  activateProject(activeProjectIndex);
+  hero?.addEventListener('pointerenter', stopProjectRotation);
+  hero?.addEventListener('pointerleave', startProjectRotation);
+  hero?.addEventListener('focusin', stopProjectRotation);
+  hero?.addEventListener('focusout', () => window.setTimeout(startProjectRotation, 0));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopProjectRotation();
+    else startProjectRotation();
+  });
+  startProjectRotation();
+}
 
 // el link de la sección que estás mirando queda marcado
 const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav nav a[href^="#"]')];
