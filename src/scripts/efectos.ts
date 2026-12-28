@@ -42,6 +42,8 @@ const nextProject = document.querySelector<HTMLButtonElement>('[data-project-nex
 let activeProjectIndex = projectViews.findIndex(view => view.classList.contains('is-active'));
 if (activeProjectIndex < 0 && projectViews.length) activeProjectIndex = 0;
 let projectRotation: number | undefined;
+let projectTransitioning = false;
+const projectFadeDuration = 1500;
 
 const stopProjectRotation = () => {
   if (projectRotation !== undefined) {
@@ -50,24 +52,55 @@ const stopProjectRotation = () => {
   }
 };
 
-const activateProject = (index: number) => {
-  const view = projectViews[index];
-  const project = view?.dataset.projectView;
+const activateProject = (index: number): boolean => {
+  const incoming = projectViews[index];
+  const project = incoming?.dataset.projectView;
   const color = project ? projectColors[project] : undefined;
-  if (!project || !color) {
+  if (!incoming || !project || !color) {
     console.error('No se pudo mostrar el proyecto destacado: falta su tema o su vista.');
     stopProjectRotation();
-    return;
+    return false;
   }
 
-  projectViews.forEach((candidate, candidateIndex) => {
-    const active = candidateIndex === index;
-    candidate.classList.toggle('is-active', active);
-    candidate.setAttribute('aria-hidden', String(!active));
-  });
+  if (index === activeProjectIndex) return true;
+  if (projectTransitioning) return false;
+
+  const outgoing = projectViews[activeProjectIndex];
+  if (!outgoing) {
+    console.error('No se pudo mostrar el proyecto destacado: no hay una vista activa.');
+    stopProjectRotation();
+    return false;
+  }
+
+  projectTransitioning = true;
+  incoming.classList.add('is-active');
+  incoming.setAttribute('aria-hidden', 'false');
+  outgoing.setAttribute('aria-hidden', 'true');
+  if (previousProject) previousProject.disabled = true;
+  if (nextProject) nextProject.disabled = true;
+
+  const easing = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
+  const fadeIn = incoming.animate(
+    [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+    { duration: projectFadeDuration, easing, fill: 'both' },
+  );
+  const fadeOut = outgoing.animate(
+    [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-12px)' }],
+    { duration: projectFadeDuration, easing, fill: 'both' },
+  );
+
   document.documentElement.dataset.project = project;
   themeColorMeta?.setAttribute('content', color);
   activeProjectIndex = index;
+  window.setTimeout(() => {
+    outgoing.classList.remove('is-active');
+    fadeIn.cancel();
+    fadeOut.cancel();
+    if (previousProject) previousProject.disabled = false;
+    if (nextProject) nextProject.disabled = false;
+    projectTransitioning = false;
+  }, projectFadeDuration);
+  return true;
 };
 
 const startProjectRotation = () => {
@@ -82,8 +115,9 @@ if (projectViews.length > 1) {
   activateProject(activeProjectIndex);
   const moveProject = (direction: -1 | 1) => {
     stopProjectRotation();
-    activateProject((activeProjectIndex + direction + projectViews.length) % projectViews.length);
-    startProjectRotation();
+    if (activateProject((activeProjectIndex + direction + projectViews.length) % projectViews.length)) {
+      startProjectRotation();
+    }
   };
   previousProject?.addEventListener('click', () => moveProject(-1));
   nextProject?.addEventListener('click', () => moveProject(1));

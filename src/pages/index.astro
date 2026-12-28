@@ -304,7 +304,7 @@ const preguntas = [
 <style>
   .herovis { padding-bottom: 0; }
   .hero-project-stage { display: grid; }
-  .hero-project-view { position: relative; grid-area: 1 / 1; padding-bottom: 40px; visibility: hidden; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 1.15s var(--ease), transform 1.15s var(--ease), visibility 0s linear 1.15s; }
+  .hero-project-view { position: relative; grid-area: 1 / 1; padding-bottom: 40px; visibility: hidden; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 1.5s var(--ease), transform 1.5s var(--ease), visibility 0s linear 1.5s; }
   .hero-project-view.is-active { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
   .hero-project-caption { position: absolute; z-index: 3; top: -34px; left: 4px; display: flex; align-items: center; gap: 10px; color: var(--side-muted); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
   .hero-project-caption strong { color: var(--mint); }
@@ -313,6 +313,7 @@ const preguntas = [
   .hero-project-arrow { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 50%; background: var(--accent); color: #fff; box-shadow: 0 8px 20px -10px var(--accent); cursor: pointer; transition: background .2s ease, transform .2s ease, box-shadow .2s ease; }
   .hero-project-arrow:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--accent) 86%, #000); box-shadow: 0 12px 24px -12px var(--accent); }
   .hero-project-arrow:active { transform: scale(.94); }
+  .hero-project-arrow:disabled { opacity: .6; cursor: default; transform: none; }
   .hero-project-arrow svg { width: 20px; height: 20px; }
   .productos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .producto-card { display: flex; flex-direction: column; min-height: 100%; padding: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
