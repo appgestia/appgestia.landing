@@ -2,20 +2,20 @@
 import Producto from '../components/Producto.astro';
 const appName = 'Trato CRM';
 const title = 'Trato CRM · Clientes, oportunidades y seguimiento comercial';
-const description = 'Conocé Trato CRM: clientes, embudo comercial, actividades, presupuestos, equipo y reportes para administrar las ventas.';
+const description = 'Trato CRM reúne fichas de clientes, oportunidades, agenda, propuestas y actividad comercial para que cada conversación tenga seguimiento.';
 const modules = [
-  { icon: 'clientes', title: 'Clientes y contactos', description: 'Organizá prospectos, clientes y las personas de cada empresa.' },
-  { icon: 'oportunidad', title: 'Oportunidades', description: 'Seguí cada venta por etapas en el embudo comercial.' },
-  { icon: 'agenda', title: 'Actividades y agenda', description: 'Registrá llamadas, reuniones y próximos pasos.' },
-  { icon: 'propuesta', title: 'Presupuestos', description: 'Prepará propuestas y mantené sus versiones e historial.' },
-  { icon: 'equipo', title: 'Equipo comercial', description: 'Revisá el trabajo y los resultados de cada vendedor.' },
-  { icon: 'rendimiento', title: 'Reportes', description: 'Consultá ventas, conversión y desempeño comercial.' },
+  { icon: 'clientes', title: 'Fichas con contexto', description: 'Concentrá datos de contacto, empresa, origen y conversaciones previas para retomar cada relación sin empezar de cero.' },
+  { icon: 'oportunidad', title: 'Embudo de oportunidades', description: 'Ordená las ventas por etapa, responsable y prioridad. Detectá con una mirada qué necesita movimiento.' },
+  { icon: 'agenda', title: 'Agenda de seguimiento', description: 'Registrá llamadas, reuniones y tareas futuras junto a la oportunidad a la que pertenecen.' },
+  { icon: 'propuesta', title: 'Propuestas y presupuestos', description: 'Guardá el estado de cada propuesta y su relación con el cliente, la oportunidad y el seguimiento.' },
+  { icon: 'equipo', title: 'Responsables y equipo', description: 'Distribuí oportunidades y consultá la carga de trabajo para coordinar el seguimiento comercial.' },
+  { icon: 'rendimiento', title: 'Actividad y resultados', description: 'Revisá el movimiento del embudo, la actividad registrada y los resultados del período.' },
 ];
 const benefits = [
-  { icon: 'oportunidad', title: 'Una venta, varios pasos', description: 'Mantené visibles las etapas y oportunidades que necesitan atención.' },
-  { icon: 'equipo', title: 'Trabajo en equipo', description: 'Recorré usuarios y permisos con los perfiles de demostración.' },
-  { icon: 'agenda', title: 'Seguimientos a mano', description: 'Consultá la agenda y registrá el próximo contacto.' },
-  { icon: 'rendimiento', title: 'Resultados claros', description: 'Mirá conversiones y actividad en los reportes.' },
+  { icon: 'oportunidad', title: 'Prioridades visibles', description: 'Identificá oportunidades quietas y elegí dónde conviene invertir el próximo contacto.' },
+  { icon: 'equipo', title: 'Responsabilidad compartida', description: 'Cada integrante puede reconocer qué tiene a cargo y qué sigue en manos del equipo.' },
+  { icon: 'agenda', title: 'Seguimientos con fecha', description: 'Los próximos pasos dejan de depender de una nota personal o de acordarse a tiempo.' },
+  { icon: 'rendimiento', title: 'Aprendizaje comercial', description: 'La actividad y los resultados dan contexto para ajustar el proceso de ventas.' },
 ];
 ---
 <Producto
@@ -31,5 +31,10 @@ const benefits = [
   demoUrl="https://appgestia.github.io/CRM-Comercial/"
   modules={modules}
   benefits={benefits}
-  demoNote="Entrá al embudo, recorré las fichas y registrá actividades con datos de demostración."
+  modulesTitle="La información acompaña a cada oportunidad"
+  modulesLead="Contactos, agenda y propuestas se conectan con el proceso comercial en lugar de quedar como listas aisladas."
+  benefitsTitle="Menos perseguir datos. Más tiempo para conversar."
+  mobileTitle="Tu agenda comercial, siempre a mano."
+  mobileLead="Abrí la demo dentro del teléfono y recorré el CRM con el ancho real de una pantalla chica: revisá el menú, las fichas y los seguimientos."
+  demoNote="Recorré fichas, etapas, agenda y equipo con datos ficticios. Probá cómo se registra una actividad y qué información queda junto a cada oportunidad."
 />

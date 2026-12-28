@@ -24,6 +24,11 @@ interface Props {
   modules: Modulo[];
   benefits: Modulo[];
   demoNote: string;
+  modulesTitle: string;
+  modulesLead: string;
+  benefitsTitle: string;
+  mobileTitle: string;
+  mobileLead: string;
 }
 
 const {
@@ -40,13 +45,18 @@ const {
   modules,
   benefits,
   demoNote,
+  modulesTitle,
+  modulesLead,
+  benefitsTitle,
+  mobileTitle,
+  mobileLead,
 } = Astro.props;
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const URL_SITIO = 'https://appgestia.github.io/appgestia.landing/';
 const themeColor = variant === 'crm' ? '#2563EB' : variant === 'servia' ? '#7C3AED' : '#EA580C';
-const interactionLabel = variant === 'crm' ? 'Embudo' : variant === 'servia' ? 'Flujo de trabajo' : 'Mapa de depósitos';
 const I: Record<string, string> = {
   check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
+  celu: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
   clientes: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5a3 3 0 0 1 0 6M18 14.5c1.8.7 3 2.3 3 5.5"/>',
   oportunidad: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   seguimiento: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -99,10 +109,10 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
         <span class="pastilla">{category}</span>
         <a class="vuelve" href={BASE}>← Todos los proyectos</a>
         <nav aria-label="Secciones">
-          <a href="#modulos">Módulos</a>
-          <a href="#ventajas">Ventajas</a>
-          <a href="#interactivo">{interactionLabel}</a>
-          <a href="#probar">Probar</a>
+          <a href="#recorrido">{variant === 'crm' ? 'Ciclo comercial' : variant === 'servia' ? 'Ruta de servicio' : 'Recorrido de stock'}</a>
+          <a href="#movil">{variant === 'crm' ? 'CRM mobile' : variant === 'servia' ? 'En el taller' : 'En el depósito'}</a>
+          <a href="#modulos">{variant === 'crm' ? 'Funciones' : variant === 'servia' ? 'Herramientas' : 'Operaciones'}</a>
+          <a href="#probar">{variant === 'crm' ? 'Probar Trato' : variant === 'servia' ? 'Probar Servia' : 'Probar Almacén360'}</a>
         </nav>
         <a class="btn pri sm" href="#probar">Probar demo</a>
       </div>
@@ -198,12 +208,111 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
         </div>
       </section>
 
+      {variant === 'crm' && (
+        <section id="recorrido" class="sec story-section crm-story">
+          <div class="wrap">
+            <div class="story-heading">
+              <p class="eyebrow">El ritmo comercial</p>
+              <h2>Una conversación no se pierde entre mensajes y planillas.</h2>
+              <p>Trato conecta el contexto del cliente con la acción que sigue: quién la toma, cuándo y en qué etapa está.</p>
+            </div>
+            <div class="crm-journey">
+              <article><span>01 / CONTEXTO</span><h3>Entendé la oportunidad</h3><p>Reuní los datos del contacto, la empresa y el origen de la consulta en una misma ficha.</p></article>
+              <article><span>02 / SEGUIMIENTO</span><h3>Dejá agendado el próximo paso</h3><p>Convertí una charla en una llamada, una reunión o el envío de una propuesta con responsable.</p></article>
+              <article><span>03 / AVANCE</span><h3>Mové la venta con claridad</h3><p>Ubicá cada oportunidad en su etapa y detectá cuáles necesitan atención.</p></article>
+              <article><span>04 / APRENDIZAJE</span><h3>Cerrá el ciclo</h3><p>Consultá actividad y resultados para entender qué avanza y dónde se frena el proceso.</p></article>
+            </div>
+            <div class="crm-story-note"><Fragment set:html={icon('seguimiento')} /><span><b>Del primer contacto al cierre.</b> El historial acompaña a la oportunidad, no queda repartido en la memoria del equipo.</span></div>
+          </div>
+        </section>
+      )}
+
+      {variant === 'servia' && (
+        <section id="recorrido" class="sec story-section servia-story">
+          <div class="wrap">
+            <div class="story-heading">
+              <p class="eyebrow">La vida de una orden</p>
+              <h2>Del equipo que entra al trabajo que vuelve resuelto.</h2>
+              <p>Cada etapa suma información a la misma orden: cliente, diagnóstico, técnico, materiales, tiempo y cierre.</p>
+            </div>
+            <div class="servia-route">
+              <div class="servia-route-line" aria-hidden="true"></div>
+              <article><span class="route-number">01</span><div><p>INGRESO</p><h3>Identificá el equipo</h3><span>Asociá el pedido con su cliente y conservá el motivo de ingreso.</span></div></article>
+              <article><span class="route-number">02</span><div><p>DIAGNÓSTICO</p><h3>Definí qué necesita</h3><span>Registrá la revisión, el presupuesto y la aprobación antes de avanzar.</span></div></article>
+              <article><span class="route-number">03</span><div><p>REPARACIÓN</p><h3>Documentá el trabajo</h3><span>Vinculá técnico, horas y repuestos usados con la orden correspondiente.</span></div></article>
+              <article><span class="route-number">04</span><div><p>ENTREGA</p><h3>Cerrá con el historial completo</h3><span>Dejá asentados el resultado, el cobro y la próxima consulta del equipo.</span></div></article>
+            </div>
+            <div class="servia-route-footer"><b>Una sola ficha de trabajo.</b><span>Menos reconstrucción a fin de mes; más contexto para el próximo servicio.</span></div>
+          </div>
+        </section>
+      )}
+
+      {variant === 'logistica' && (
+        <section id="recorrido" class="sec story-section logistics-story">
+          <div class="wrap">
+            <div class="story-heading">
+              <p class="eyebrow">El recorrido del stock</p>
+              <h2>De la recepción al despacho, cada movimiento tiene origen y destino.</h2>
+              <p>Almacén360 ordena el recorrido físico de la mercadería para que una diferencia no sea un misterio.</p>
+            </div>
+            <div class="logistics-flow">
+              <article><span>ENTRADA</span><div class="flow-mark"><Fragment set:html={icon('recepcion')} /></div><h3>Recibir</h3><p>Registrá lo que llegó y contrastalo con la compra.</p></article>
+              <i aria-hidden="true">→</i>
+              <article><span>UBICACIÓN</span><div class="flow-mark"><Fragment set:html={icon('deposito')} /></div><h3>Guardar</h3><p>Asigná cada producto a un depósito y posición.</p></article>
+              <i aria-hidden="true">→</i>
+              <article><span>PREPARACIÓN</span><div class="flow-mark"><Fragment set:html={icon('picking')} /></div><h3>Preparar</h3><p>Reuní los artículos de un pedido antes de despacharlo.</p></article>
+              <i aria-hidden="true">→</i>
+              <article><span>TRAZABILIDAD</span><div class="flow-mark"><Fragment set:html={icon('traslado')} /></div><h3>Conciliar</h3><p>Revisá transferencias, recuentos y cambios de existencia.</p></article>
+            </div>
+            <div class="logistics-callout"><span class="logistics-callout-label">UNA PREGUNTA, UNA RESPUESTA</span><p>¿Dónde está este producto?</p><b>Depósito → pasillo → ubicación → cantidad</b></div>
+          </div>
+        </section>
+      )}
+
+      <section id="movil" class={`sec mobile-showcase mobile-${variant}`}>
+        <div class="wrap mobile-layout">
+          <div class="mobile-copy">
+            <p class="eyebrow">También en el celular</p>
+            <h2>{mobileTitle}</h2>
+            <p>{mobileLead}</p>
+            <span class="mobile-caption"><Fragment set:html={icon('celu')} /> Demo real en formato de teléfono · interactuá y desplazate</span>
+          </div>
+          {variant === 'crm' && (
+            <div class="phone-scene">
+              <div class="phone-shell">
+                <div class="phone-speaker"></div>
+                <div class="phone-screen phone-live"><iframe src={demoUrl} title="Demo mobile interactiva de Trato CRM" loading="lazy"></iframe></div>
+              </div>
+              <div class="phone-float"><Fragment set:html={icon('seguimiento')} />Embudo en formato mobile</div>
+            </div>
+          )}
+          {variant === 'servia' && (
+            <div class="phone-scene">
+              <div class="phone-shell">
+                <div class="phone-speaker"></div>
+                <div class="phone-screen phone-live"><iframe src={demoUrl} title="Demo mobile interactiva de Servia" loading="lazy"></iframe></div>
+              </div>
+              <div class="phone-float"><Fragment set:html={icon('orden')} />Órdenes y avances en pantalla chica</div>
+            </div>
+          )}
+          {variant === 'logistica' && (
+            <div class="phone-scene">
+              <div class="phone-shell">
+                <div class="phone-speaker"></div>
+                <div class="phone-screen phone-live"><iframe src={demoUrl} title="Demo mobile interactiva de Almacén360" loading="lazy"></iframe></div>
+              </div>
+              <div class="phone-float"><Fragment set:html={icon('deposito')} />Depósitos y stock en formato mobile</div>
+            </div>
+          )}
+        </div>
+      </section>
+
       <section id="modulos" class="sec">
         <div class="wrap">
           <div class="tit rv">
-            <p class="eyebrow">Módulos</p>
-            <h2>{appName}: cada área conectada</h2>
-            <p>Un mismo lugar para registrar el trabajo y encontrar lo que necesitás.</p>
+            <p class="eyebrow">Capacidades</p>
+            <h2>{modulesTitle}</h2>
+            <p>{modulesLead}</p>
           </div>
           <div class="fgrid">
             {modules.map((module) => (
@@ -220,8 +329,8 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
       <section id="ventajas" class="sec alt">
         <div class="wrap">
           <div class="tit rv">
-            <p class="eyebrow">Para probarlo</p>
-            <h2>Exploralo con tranquilidad</h2>
+            <p class="eyebrow">{variant === 'crm' ? 'El equipo comercial' : variant === 'servia' ? 'El día en el taller' : 'Control de punta a punta'}</p>
+            <h2>{benefitsTitle}</h2>
           </div>
           <div class="vgrid">
             {benefits.map((benefit) => (
@@ -471,5 +580,105 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
     .demo-frame iframe { height: 620px; }
     .demo-actions { align-items: stretch; flex-direction: column; }
     .demo-actions .btn { width: 100%; }
+  }
+
+  .story-section { position: relative; overflow: hidden; }
+  .story-heading { max-width: 760px; margin-bottom: 42px; }
+  .story-heading h2,.mobile-copy h2 { max-width: 17ch; font-size: clamp(32px,4.4vw,52px); font-weight: 800; letter-spacing: -.045em; }
+  .story-heading>p:last-child,.mobile-copy>p:not(.eyebrow) { max-width: 58ch; margin-top: 16px; color: var(--muted); font-size: 17px; }
+  .crm-story { background: linear-gradient(135deg,#F7F9FF,#E8EFFD); }
+  .crm-journey { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; counter-reset: crm-step; }
+  .crm-journey article { position: relative; min-height: 225px; padding: 24px 20px; border: 1px solid #D9E3F4; border-radius: 14px; background: #fff; box-shadow: 0 18px 38px -32px #101D3B99; }
+  .crm-journey article::after { position: absolute; top: 28px; right: -17px; z-index: 1; width: 18px; height: 1px; background: #8AA3D1; content: ""; }
+  .crm-journey article:last-child::after { display: none; }
+  .crm-journey article>span { color: #2563EB; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+  .crm-journey h3 { margin-top: 36px; font-size: 20px; }
+  .crm-journey p { margin-top: 10px; color: #596984; font-size: 14px; }
+  .crm-story-note { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 14px 18px; border-radius: 10px; background: #101D3B; color: #DCE7FA; font-size: 14px; }
+  .crm-story-note svg { color: #93C5FD; font-size: 20px; }
+  .crm-story-note b { color: #fff; }
+
+  .servia-story { background: #211535; color: #F8F5FF; }
+  .servia-story .story-heading>p:last-child { color: #C0B4D8; }
+  .servia-story .eyebrow { color: #C4B5FD; }
+  .servia-route { position: relative; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+  .servia-route-line { position: absolute; top: 25px; left: 8%; right: 8%; height: 1px; background: linear-gradient(90deg,#7C3AED,#C4B5FD); opacity: .8; }
+  .servia-route article { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 12px; min-height: 200px; padding: 18px 15px; border: 1px solid #473461; border-radius: 12px 24px 24px 24px; background: #2A1D40; }
+  .route-number { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid #7C3AED; border-radius: 50%; background: #211535; color: #D8C8FF; font-size: 13px; font-weight: 800; }
+  .servia-route article>div { grid-column: 1/-1; }
+  .servia-route article p { color: #C4B5FD; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+  .servia-route h3 { margin-top: 7px; color: #fff; font-size: 18px; }
+  .servia-route article>div>span { display: block; margin-top: 8px; color: #C0B4D8; font-size: 13px; }
+  .servia-route-footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 18px; padding: 16px 20px; border-left: 3px solid #A78BFA; background: #2A1D40; color: #D6CCE7; font-size: 14px; }
+  .servia-route-footer b { color: #fff; }
+
+  .logistics-story { background: #F4EBDD; }
+  .logistics-flow { display: grid; grid-template-columns: 1fr 30px 1fr 30px 1fr 30px 1fr; align-items: center; gap: 8px; }
+  .logistics-flow article { min-height: 224px; padding: 18px; border: 1px dashed #D6BCA3; border-radius: 8px; background: #FFFCF8; }
+  .logistics-flow article>span { color: #8C5A3C; font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+  .flow-mark { display: grid; width: 44px; height: 44px; margin: 20px 0 12px; place-items: center; border-radius: 8px; background: #FFEDD5; color: #EA580C; font-size: 22px; }
+  .logistics-flow h3 { font-size: 19px; }
+  .logistics-flow article p { margin-top: 8px; color: #71645A; font-size: 13px; }
+  .logistics-flow>i { color: #B87343; font-size: 20px; font-style: normal; text-align: center; }
+  .logistics-callout { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 18px; margin-top: 20px; padding: 16px 20px; border: 1px solid #E6D3BE; background: #29211B; color: #FFF9F2; }
+  .logistics-callout-label { grid-row: span 2; color: #FDBA74; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+  .logistics-callout p { font-size: 13px; color: #D0BBA8; }
+  .logistics-callout b { font-size: 15px; }
+
+  .mobile-showcase { overflow: hidden; }
+  .theme-crm .mobile-showcase { background: radial-gradient(700px 360px at 78% 45%,#2563EB44,transparent 70%),#101D3B; color: #F1F6FF; }
+  .theme-servia .mobile-showcase { background: radial-gradient(700px 360px at 78% 45%,#7C3AED55,transparent 70%),#160B2A; color: #F8F5FF; }
+  .theme-logistica .mobile-showcase { background: radial-gradient(700px 360px at 78% 45%,#EA580C44,transparent 70%),#29211B; color: #FFF9F2; }
+  .mobile-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(320px,.9fr); gap: 64px; align-items: center; }
+  .mobile-copy .eyebrow { color: var(--mint); }
+  .mobile-copy h2 { color: #fff; }
+  .mobile-copy>p:not(.eyebrow) { color: var(--side-muted); }
+  .mobile-caption { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 9px 12px; border: 1px solid #FFFFFF24; border-radius: 999px; color: #D2DAE8; font-size: 12px; }
+  .mobile-caption svg { color: var(--mint); font-size: 16px; }
+  .phone-scene { position: relative; display: flex; justify-content: center; padding: 12px 28px 50px; }
+  .phone-shell { position: relative; width: min(100%,310px); height: 590px; padding: 8px; border: 1px solid #FFFFFF55; border-radius: 44px; background: #090D17; box-shadow: 0 36px 80px -30px #000C,0 0 0 1px #000; }
+  .phone-speaker { position: absolute; z-index: 2; top: 14px; left: 50%; width: 66px; height: 17px; border-radius: 999px; background: #090D17; transform: translateX(-50%); }
+  .phone-screen { height: 100%; overflow: hidden; border-radius: 36px; background: #fff; }
+  .phone-live { padding: 0; }
+  .phone-live iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+  .phone-float { position: absolute; right: 10px; bottom: 2px; display: flex; align-items: center; gap: 8px; padding: 11px 14px; border: 1px solid #FFFFFF24; border-radius: 10px; background: var(--side); color: var(--side-ink); box-shadow: 0 12px 28px #0005; font-size: 11px; font-weight: 700; }
+  .phone-float svg { color: var(--mint); font-size: 17px; }
+
+  @media (max-width: 980px) {
+    .crm-journey,.servia-route { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .crm-journey article::after,.servia-route-line { display: none; }
+    .logistics-flow { grid-template-columns: 1fr 24px 1fr; }
+    .logistics-flow>i:nth-of-type(2) { visibility: hidden; }
+    .mobile-layout { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .phone-float { right: 10px; }
+  }
+  @media (max-width: 720px) {
+    .story-heading { margin-bottom: 28px; }
+    .story-heading h2,.mobile-copy h2 { font-size: clamp(30px,8vw,40px); }
+    .story-heading>p:last-child,.mobile-copy>p:not(.eyebrow) { font-size: 15.5px; }
+    .crm-journey,.servia-route { grid-template-columns: 1fr; gap: 10px; }
+    .crm-journey article { min-height: 0; padding: 18px; }
+    .crm-journey h3 { margin-top: 16px; font-size: 18px; }
+    .servia-route article { min-height: 0; grid-template-columns: 38px 1fr; padding: 14px; }
+    .route-number { width: 38px; height: 38px; }
+    .servia-route article>div { grid-column: 2; }
+    .servia-route-footer { flex-direction: column; gap: 5px; }
+    .logistics-flow { grid-template-columns: 1fr; }
+    .logistics-flow>i { height: 12px; rotate: 90deg; }
+    .logistics-flow>i:nth-of-type(2) { visibility: visible; }
+    .logistics-flow article { min-height: 0; display: grid; grid-template-columns: 48px 1fr; gap: 4px 12px; padding: 14px; }
+    .logistics-flow article>span { grid-column: 1/-1; }
+    .flow-mark { grid-row: span 2; margin: 4px 0 0; }
+    .logistics-flow h3 { align-self: end; }
+    .logistics-flow article p { margin-top: 0; }
+    .logistics-callout { grid-template-columns: 1fr; gap: 6px; }
+    .logistics-callout-label { grid-row: auto; }
+    .mobile-layout { grid-template-columns: 1fr; gap: 26px; }
+    .mobile-copy { text-align: center; }
+    .mobile-copy h2,.mobile-copy>p:not(.eyebrow) { margin-inline: auto; }
+    .mobile-caption { margin-top: 16px; }
+    .phone-scene { padding: 12px 8px 50px; }
+    .phone-shell { width: min(100%,300px); height: 570px; }
+    .phone-float { right: 8px; bottom: 2px; }
   }
 </style>

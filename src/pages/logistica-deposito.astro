@@ -2,20 +2,20 @@
 import Producto from '../components/Producto.astro';
 const appName = 'Almacén360';
 const title = 'Almacén360 · Stock, depósitos y operaciones logísticas';
-const description = 'Conocé Almacén360: gestión de depósitos, inventario, compras, pedidos de salida, transferencias y movimientos con una demo interactiva.';
+const description = 'Almacén360 organiza existencias por depósito y ubicación, con compras, recepción, preparación de pedidos, transferencias y recuentos.';
 const modules = [
-  { icon: 'deposito', title: 'Depósitos y ubicaciones', description: 'Organizá sedes, sectores y lugares de almacenamiento.' },
-  { icon: 'paquete', title: 'Productos y stock', description: 'Consultá existencias y niveles por depósito.' },
-  { icon: 'recepcion', title: 'Compras y recepción', description: 'Registrá compras y entradas de mercadería.' },
-  { icon: 'picking', title: 'Pedidos de salida', description: 'Prepará pedidos, recolectá productos y registrá despachos.' },
-  { icon: 'traslado', title: 'Transferencias', description: 'Mové stock entre depósitos y seguí su recepción.' },
-  { icon: 'conteo', title: 'Inventario y movimientos', description: 'Hacé recuentos y revisá el historial de stock.' },
+  { icon: 'deposito', title: 'Depósitos y posiciones', description: 'Definí sedes, sectores y ubicaciones para que cada existencia tenga un lugar identificable.' },
+  { icon: 'paquete', title: 'Productos por depósito', description: 'Consultá cantidad y disponibilidad por producto, depósito y posición, no solo el total general.' },
+  { icon: 'recepcion', title: 'Compras y recepción', description: 'Registrá lo solicitado y lo recibido para que las diferencias se detecten al ingresar mercadería.' },
+  { icon: 'picking', title: 'Preparación de pedidos', description: 'Organizá la recolección de productos y dejá registrado qué se preparó para cada salida.' },
+  { icon: 'traslado', title: 'Transferencias entre sedes', description: 'Seguí la salida y recepción de mercadería cuando se mueve de un depósito a otro.' },
+  { icon: 'conteo', title: 'Recuentos y ajustes', description: 'Contrastá el inventario físico con el sistema y conservá el registro de los cambios.' },
 ];
 const benefits = [
-  { icon: 'deposito', title: 'Vista por ubicación', description: 'Encontrá qué hay en cada pasillo y posición del depósito.' },
-  { icon: 'recepcion', title: 'Entradas y salidas', description: 'Seguí los movimientos que modifican las existencias.' },
-  { icon: 'traslado', title: 'Transferencias trazables', description: 'Controlá el recorrido de mercadería entre sedes.' },
-  { icon: 'conteo', title: 'Recuento físico', description: 'Compará cantidades y registrá ajustes de inventario.' },
+  { icon: 'deposito', title: 'Ubicación antes que búsqueda', description: 'El equipo puede ir al depósito, pasillo y posición donde se registró el producto.' },
+  { icon: 'recepcion', title: 'Diferencias a la vista', description: 'La recepción y el conteo ayudan a explicar por qué la cantidad disponible cambió.' },
+  { icon: 'traslado', title: 'Movimientos con recorrido', description: 'Las transferencias conservan el origen y destino, incluso entre distintas sedes.' },
+  { icon: 'conteo', title: 'Inventario verificable', description: 'Los recuentos y ajustes dejan una referencia para entender el saldo actual.' },
 ];
 ---
 <Producto
@@ -31,5 +31,10 @@ const benefits = [
   demoUrl="https://appgestia.github.io/Logistica-Deposito/"
   modules={modules}
   benefits={benefits}
-  demoNote="Explorá depósitos, inventario y movimientos con el conjunto de datos de ejemplo."
+  modulesTitle="Cada unidad tiene un recorrido"
+  modulesLead="Desde la compra hasta la preparación de una salida, las operaciones se conectan con el saldo y la ubicación del producto."
+  benefitsTitle="No solo cuánto hay: también dónde está y qué pasó."
+  mobileTitle="Encontrá una existencia sin volver al escritorio."
+  mobileLead="La demo abre en una pantalla angosta para que explores cómo se reorganizan el panel, los depósitos y las listas cuando estás en el piso."
+  demoNote="Explorá las ubicaciones, consultá productos y probá transferencias y recuentos con datos ficticios. Cada acción pertenece a un flujo distinto del inventario."
 />
