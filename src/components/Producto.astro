@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import '../styles/landing.css';
 import '../styles/sitio.css';
 import '../styles/efectos.css';
@@ -29,6 +31,8 @@ interface Props {
   benefitsTitle: string;
   mobileTitle: string;
   mobileLead: string;
+  mobileScreenshot: ImageMetadata;
+  mobileAlt: string;
 }
 
 const {
@@ -50,6 +54,8 @@ const {
   benefitsTitle,
   mobileTitle,
   mobileLead,
+  mobileScreenshot,
+  mobileAlt,
 } = Astro.props;
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const URL_SITIO = 'https://appgestia.github.io/appgestia.landing/';
@@ -275,48 +281,33 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
             <p class="eyebrow">También en el celular</p>
             <h2>{mobileTitle}</h2>
             <p>{mobileLead}</p>
-            <span class="mobile-caption"><Fragment set:html={icon('celu')} /> Demo real en formato de teléfono · interactuá y desplazate</span>
+            <span class="mobile-caption"><Fragment set:html={icon('celu')} /> Captura real · {appName}</span>
           </div>
-          {variant === 'crm' && (
-            <div class="phone-scene">
-              <div class="phone-shell">
-                <div class="phone-speaker"></div>
-                <div class="phone-screen phone-live"><iframe src={demoUrl} title="Demo mobile interactiva de Trato CRM" loading="lazy"></iframe></div>
+          <div class={`phone-scene phone-scene-${variant}`}>
+            <div class={`phone-shell phone-shell-${variant}`}>
+              <div class="phone-speaker"></div>
+              <div class="phone-screen">
+                <Image src={mobileScreenshot} alt={mobileAlt} loading="lazy" />
               </div>
-              <div class="phone-float"><Fragment set:html={icon('seguimiento')} />Embudo en formato mobile</div>
             </div>
-          )}
-          {variant === 'servia' && (
-            <div class="phone-scene">
-              <div class="phone-shell">
-                <div class="phone-speaker"></div>
-                <div class="phone-screen phone-live"><iframe src={demoUrl} title="Demo mobile interactiva de Servia" loading="lazy"></iframe></div>
-              </div>
-              <div class="phone-float"><Fragment set:html={icon('orden')} />Órdenes y avances en pantalla chica</div>
+            <div class="phone-float">
+              <Fragment set:html={icon(variant === 'crm' ? 'seguimiento' : variant === 'servia' ? 'orden' : 'deposito')} />
+              {variant === 'crm' ? 'Próximo paso · Llamada' : variant === 'servia' ? 'OT-2046 · En revisión' : 'Central · Pasillo A'}
             </div>
-          )}
-          {variant === 'logistica' && (
-            <div class="phone-scene">
-              <div class="phone-shell">
-                <div class="phone-speaker"></div>
-                <div class="phone-screen phone-live"><iframe src={demoUrl} title="Demo mobile interactiva de Almacén360" loading="lazy"></iframe></div>
-              </div>
-              <div class="phone-float"><Fragment set:html={icon('deposito')} />Depósitos y stock en formato mobile</div>
-            </div>
-          )}
+          </div>
         </div>
       </section>
 
       <section id="modulos" class="sec">
         <div class="wrap">
           <div class="tit rv">
-            <p class="eyebrow">Capacidades</p>
+            <p class="eyebrow">{variant === 'crm' ? 'Herramientas comerciales' : variant === 'servia' ? 'En cada orden' : 'Operaciones del depósito'}</p>
             <h2>{modulesTitle}</h2>
             <p>{modulesLead}</p>
           </div>
-          <div class="fgrid">
-            {modules.map((module) => (
-              <article class="fcard rv">
+          <div class={`fgrid project-modules modules-${variant}`}>
+            {modules.map((module, index) => (
+              <article class={`fcard rv module-card module-${variant}`} data-step={String(index + 1).padStart(2, '0')}>
                 <span class="fic" set:html={icon(module.icon)} />
                 <h3>{module.title}</h3>
                 <p>{module.description}</p>
@@ -332,9 +323,9 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
             <p class="eyebrow">{variant === 'crm' ? 'El equipo comercial' : variant === 'servia' ? 'El día en el taller' : 'Control de punta a punta'}</p>
             <h2>{benefitsTitle}</h2>
           </div>
-          <div class="vgrid">
-            {benefits.map((benefit) => (
-              <article class="vcard rv">
+          <div class={`vgrid benefits-${variant}`}>
+            {benefits.map((benefit, index) => (
+              <article class={`vcard rv benefit-${variant}`} data-step={String(index + 1).padStart(2, '0')}>
                 <span class="fic" set:html={icon(benefit.icon)} />
                 <h3>{benefit.title}</h3>
                 <p>{benefit.description}</p>
@@ -636,13 +627,41 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
   .mobile-caption { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; padding: 9px 12px; border: 1px solid #FFFFFF24; border-radius: 999px; color: #D2DAE8; font-size: 12px; }
   .mobile-caption svg { color: var(--mint); font-size: 16px; }
   .phone-scene { position: relative; display: flex; justify-content: center; padding: 12px 28px 50px; }
-  .phone-shell { position: relative; width: min(100%,310px); height: 590px; padding: 8px; border: 1px solid #FFFFFF55; border-radius: 44px; background: #090D17; box-shadow: 0 36px 80px -30px #000C,0 0 0 1px #000; }
+  .phone-shell { position: relative; width: min(100%,310px); height: auto; padding: 8px; border: 1px solid #FFFFFF55; border-radius: 44px; background: #090D17; box-shadow: 0 36px 80px -30px #000C,0 0 0 1px #000; }
   .phone-speaker { position: absolute; z-index: 2; top: 14px; left: 50%; width: 66px; height: 17px; border-radius: 999px; background: #090D17; transform: translateX(-50%); }
-  .phone-screen { height: 100%; overflow: hidden; border-radius: 36px; background: #fff; }
-  .phone-live { padding: 0; }
-  .phone-live iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+  .phone-screen { overflow: hidden; border-radius: 36px; background: #fff; }
+  .phone-screen img { display: block; width: 100%; height: auto; }
   .phone-float { position: absolute; right: 10px; bottom: 2px; display: flex; align-items: center; gap: 8px; padding: 11px 14px; border: 1px solid #FFFFFF24; border-radius: 10px; background: var(--side); color: var(--side-ink); box-shadow: 0 12px 28px #0005; font-size: 11px; font-weight: 700; }
   .phone-float svg { color: var(--mint); font-size: 17px; }
+  .theme-servia .phone-shell { border-radius: 24px 24px 10px 10px; border-color: #C4B5FD; box-shadow: 0 36px 80px -30px #000C,8px 8px 0 #7C3AED; }
+  .theme-servia .phone-screen { border-radius: 17px 17px 5px 5px; }
+  .theme-logistica .phone-shell { border-radius: 12px; border-color: #FDBA74; box-shadow: 8px 8px 0 #EA580C55,0 30px 60px -30px #000C; }
+  .theme-logistica .phone-screen { border-radius: 6px; }
+  .theme-logistica .phone-speaker { display: none; }
+
+  .theme-crm #modulos .modules-crm { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+  .theme-crm #modulos .module-crm { position: relative; min-height: 210px; padding: 22px; border: 0; border-top: 3px solid var(--accent); border-right: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+  .theme-crm #modulos .module-crm::before { display: block; margin-bottom: 18px; color: var(--accent); content: "MÓDULO " attr(data-step); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+  .theme-crm #modulos .module-crm:nth-child(3n) { border-right: 0; }
+  .theme-crm #modulos .module-crm:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .theme-crm #modulos .module-crm:nth-child(n+4)::before { margin-top: 2px; }
+  .theme-servia #modulos .modules-servia { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; overflow: hidden; border: 1px solid #E6E0F0; border-radius: 16px; background: #E6E0F0; }
+  .theme-servia #modulos .module-servia { position: relative; display: grid; grid-template-columns: 42px minmax(0,1fr); align-content: start; gap: 0 14px; min-height: 160px; padding: 22px; border: 0; border-radius: 0; box-shadow: none; }
+  .theme-servia #modulos .module-servia::after { position: absolute; top: 20px; right: 20px; color: var(--accent); content: attr(data-step); font-size: 11px; font-weight: 800; }
+  .theme-servia #modulos .module-servia .fic { grid-row: span 2; margin: 0; }
+  .theme-servia #modulos .module-servia h3 { align-self: end; padding-right: 24px; }
+  .theme-servia #modulos .module-servia p { grid-column: 2; margin-top: 8px; }
+  .theme-logistica #modulos .modules-logistica { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+  .theme-logistica #modulos .module-logistica { position: relative; min-height: 220px; padding: 52px 20px 20px; border: 1px dashed #D6BCA3; border-radius: 8px; background: linear-gradient(180deg,#fff,#FFFCF8); box-shadow: inset 0 -3px 0 #EA580C22; }
+  .theme-logistica #modulos .module-logistica::before { position: absolute; top: 16px; left: 20px; color: #8C5A3C; content: "UBICACIÓN A-" attr(data-step); font-size: 10px; font-weight: 800; letter-spacing: .1em; }
+  .theme-crm #ventajas .benefits-crm { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .theme-crm #ventajas .benefit-crm { border-top: 3px solid var(--accent); border-radius: 4px 4px 16px 16px; }
+  .theme-servia #ventajas .benefits-servia { grid-template-columns: 1fr; gap: 0; border-top: 1px solid #473461; }
+  .theme-servia #ventajas .benefit-servia { position: relative; display: grid; grid-template-columns: 42px minmax(0,1fr); align-items: center; gap: 0 14px; padding: 18px 20px; border: 0; border-bottom: 1px solid #473461; border-radius: 0; box-shadow: none; }
+  .theme-servia #ventajas .benefit-servia .fic { grid-row: span 2; margin: 0; }
+  .theme-servia #ventajas .benefit-servia p { grid-column: 2; margin-top: 4px; }
+  .theme-logistica #ventajas .benefits-logistica { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .theme-logistica #ventajas .benefit-logistica { border-left: 4px solid var(--accent); border-radius: 4px 18px 4px 18px; }
 
   @media (max-width: 980px) {
     .crm-journey,.servia-route { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -651,6 +670,8 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
     .logistics-flow>i:nth-of-type(2) { visibility: hidden; }
     .mobile-layout { grid-template-columns: 1fr 1fr; gap: 28px; }
     .phone-float { right: 10px; }
+    .theme-crm #ventajas .benefits-crm { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .theme-logistica #modulos .modules-logistica { grid-template-columns: repeat(2,minmax(0,1fr)); }
   }
   @media (max-width: 720px) {
     .story-heading { margin-bottom: 28px; }
@@ -678,7 +699,22 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
     .mobile-copy h2,.mobile-copy>p:not(.eyebrow) { margin-inline: auto; }
     .mobile-caption { margin-top: 16px; }
     .phone-scene { padding: 12px 8px 50px; }
-    .phone-shell { width: min(100%,300px); height: 570px; }
+    .phone-shell { width: min(100%,300px); height: auto; }
     .phone-float { right: 8px; bottom: 2px; }
+    .theme-crm #modulos .modules-crm { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .theme-crm #modulos .module-crm:nth-child(3n) { border-right: 1px solid var(--line); }
+    .theme-crm #modulos .module-crm:nth-child(2n) { border-right: 0; }
+    .theme-servia #modulos .modules-servia { grid-template-columns: 1fr; }
+    .theme-servia #modulos .module-servia { min-height: 0; }
+    .theme-logistica #modulos .modules-logistica { grid-template-columns: 1fr 1fr; }
+    .theme-logistica #modulos .module-logistica { min-height: 190px; }
+    .theme-logistica #ventajas .benefits-logistica { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 460px) {
+    .theme-crm #modulos .modules-crm { grid-template-columns: 1fr; }
+    .theme-crm #modulos .module-crm { min-height: 0; border-right: 0; }
+    .theme-crm #modulos .module-crm:nth-child(n+4) { border-top: 1px solid var(--line); }
+    .theme-logistica #modulos .modules-logistica { grid-template-columns: 1fr; }
+    .theme-logistica #modulos .module-logistica { min-height: 0; }
   }
 </style>

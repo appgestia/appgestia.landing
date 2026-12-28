@@ -1,5 +1,6 @@
 ---
 import Producto from '../components/Producto.astro';
+import mobileScreenshot from '../assets/almacen360-mobile.png';
 const appName = 'Almacén360';
 const title = 'Almacén360 · Stock, depósitos y operaciones logísticas';
 const description = 'Almacén360 organiza existencias por depósito y ubicación, con compras, recepción, preparación de pedidos, transferencias y recuentos.';
@@ -35,6 +36,8 @@ const benefits = [
   modulesLead="Desde la compra hasta la preparación de una salida, las operaciones se conectan con el saldo y la ubicación del producto."
   benefitsTitle="No solo cuánto hay: también dónde está y qué pasó."
   mobileTitle="Encontrá una existencia sin volver al escritorio."
-  mobileLead="La demo abre en una pantalla angosta para que explores cómo se reorganizan el panel, los depósitos y las listas cuando estás en el piso."
+  mobileLead="Stock, ubicaciones y movimientos recientes desde el depósito."
+  mobileScreenshot={mobileScreenshot}
+  mobileAlt="Captura móvil real de Almacén360 con existencias, depósitos, movimientos y alertas."
   demoNote="Explorá las ubicaciones, consultá productos y probá transferencias y recuentos con datos ficticios. Cada acción pertenece a un flujo distinto del inventario."
 />

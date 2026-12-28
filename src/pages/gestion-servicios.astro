@@ -1,5 +1,6 @@
 ---
 import Producto from '../components/Producto.astro';
+import mobileScreenshot from '../assets/servia-mobile.png';
 const appName = 'Servia';
 const title = 'Servia · Órdenes de trabajo y gestión de servicios';
 const description = 'Servia conecta órdenes de trabajo con clientes, equipos, técnicos, presupuestos, repuestos, horas y cobros para organizar servicios técnicos.';
@@ -35,6 +36,8 @@ const benefits = [
   modulesLead="Una reparación puede involucrar recepción, diagnóstico, aprobación, técnico, repuestos, tiempo y cobro. Servia los mantiene unidos."
   benefitsTitle="El servicio sigue en marcha aunque cambie de manos."
   mobileTitle="El estado de cada trabajo, en el taller y fuera de él."
-  mobileLead="Probá la misma demo en un marco de teléfono y recorré sus órdenes con el diseño responsive real del taller."
+  mobileLead="Órdenes, estados y agenda del taller a la vista."
+  mobileScreenshot={mobileScreenshot}
+  mobileAlt="Captura móvil real de Servia con el panel de órdenes de trabajo y sus estados."
   demoNote="Abrí una orden y seguí su información: equipo, diagnóstico, presupuesto, tiempo, repuestos y cierre. Los registros de la demo son ficticios."
 />
