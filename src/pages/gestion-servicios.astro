@@ -5,20 +5,21 @@ const title = 'Servia · Órdenes de trabajo y gestión de servicios';
 const description = 'Conocé Servia: administra órdenes de trabajo, clientes, equipos, técnicos, presupuestos, inventario y caja con una demo interactiva.';
 const modules = [
   { icon: 'orden', title: 'Órdenes de trabajo', description: 'Registrá cada pedido, su estado, diagnóstico y resolución.' },
-  { icon: 'clientes', title: 'Clientes y equipos', description: 'Vinculá el historial de servicio con cada cliente y equipo.' },
-  { icon: 'equipo', title: 'Técnicos y horas', description: 'Asigná responsables y registrá el tiempo de trabajo.' },
-  { icon: 'presupuesto', title: 'Presupuestos', description: 'Armá presupuestos y convertí una aprobación en una orden.' },
-  { icon: 'inventario', title: 'Repuestos e inventario', description: 'Controlá materiales usados y movimientos de stock.' },
+  { icon: 'maquina', title: 'Clientes y equipos', description: 'Vinculá cada equipo con su cliente y el historial de servicio.' },
+  { icon: 'tecnico', title: 'Técnicos y horas', description: 'Asigná responsables y registrá el tiempo de trabajo.' },
+  { icon: 'propuesta', title: 'Presupuestos', description: 'Armá propuestas y convertí una aprobación en una orden.' },
+  { icon: 'repuesto', title: 'Repuestos e inventario', description: 'Controlá materiales usados y movimientos de stock.' },
   { icon: 'caja', title: 'Caja y reportes', description: 'Registrá cobros, gastos y revisá el rendimiento del servicio.' },
 ];
 const benefits = [
-  { icon: 'check', title: 'Ordená los trabajos', description: 'Tené el estado y el historial de cada orden a mano.' },
-  { icon: 'check', title: 'Conectá tareas y materiales', description: 'Registrá horas de técnicos y repuestos usados en cada servicio.' },
-  { icon: 'check', title: 'Explorá con datos de ejemplo', description: 'La demo ya trae clientes, equipos y órdenes ficticias.' },
-  { icon: 'check', title: 'Probalo en el navegador', description: 'Sin instalar programas ni crear una cuenta.' },
+  { icon: 'orden', title: 'Seguimiento por etapas', description: 'Avanzá de la recepción a la entrega con estados claros.' },
+  { icon: 'repuesto', title: 'Materiales asociados', description: 'Cada repuesto queda registrado en el trabajo donde se usó.' },
+  { icon: 'reloj', title: 'Horas por técnico', description: 'Consultá el tiempo cargado en cada orden.' },
+  { icon: 'facturacion', title: 'Cobro al cierre', description: 'Vinculá el servicio terminado con su saldo y movimiento de caja.' },
 ];
 ---
 <Producto
+  variant="servia"
   appName={appName}
   category="Gestión de servicios técnicos"
   title={title}

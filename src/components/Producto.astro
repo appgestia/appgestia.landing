@@ -11,6 +11,7 @@ interface Modulo {
 }
 
 interface Props {
+  variant: 'crm' | 'servia' | 'logistica';
   appName: string;
   category: string;
   title: string;
@@ -26,6 +27,7 @@ interface Props {
 }
 
 const {
+  variant,
   appName,
   category,
   title,
@@ -41,21 +43,30 @@ const {
 } = Astro.props;
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const URL_SITIO = 'https://appgestia.github.io/appgestia.landing/';
+const themeColor = variant === 'crm' ? '#2563EB' : variant === 'servia' ? '#7C3AED' : '#EA580C';
+const interactionLabel = variant === 'crm' ? 'Embudo' : variant === 'servia' ? 'Flujo de trabajo' : 'Mapa de depósitos';
 const I: Record<string, string> = {
   check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
   clientes: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5a3 3 0 0 1 0 6M18 14.5c1.8.7 3 2.3 3 5.5"/>',
-  embudo: '<path d="M3 5h18l-7 8v5l-4 2v-7z"/>',
+  oportunidad: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  seguimiento: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   agenda: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-  presupuesto: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  propuesta: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
   equipo: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
-  inventario: '<path d="m3 7 9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>',
-  caja: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
-  camion: '<path d="M3 6h11v12H3zM14 10h4l3 3v5h-7"/><circle cx="7" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/>',
-  traslado: '<path d="M4 7h15l-3-3M20 17H5l3 3"/>',
-  reporte: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  rendimiento: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   orden: '<path d="M8 4h11v17H5V4h3zm0 0V2h8v2M8 10h8M8 14h8M8 18h5"/>',
-  ubicacion: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
-  flujo: '<path d="M4 5h6v5H4zM14 14h6v5h-6zM10 7.5h4a2 2 0 0 1 2 2V14"/>',
+  maquina: '<path d="M4 20V9l4-4 4 4v11M12 12h8v8h-8zM7 12h2M7 16h2M15 15h2M15 18h2"/>',
+  tecnico: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0M18 4l2 2-2 2"/>',
+  reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+  repuesto: '<path d="M21 7 17 3l-4 4 2 2-7 7-2-2-4 4 4 4 4-4-2-2 7-7 2 2z"/>',
+  facturacion: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',
+  caja: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  deposito: '<path d="m3 9 9-6 9 6v11H3zM8 20v-7h8v7M3 9h18"/>',
+  paquete: '<path d="m3 7 9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/>',
+  recepcion: '<path d="M4 12h16M12 4v16M7 7l5-3 5 3M7 17l5 3 5-3"/>',
+  picking: '<path d="M3 5h18v14H3zM7 9h4v4H7zM14 9h3M14 13h3M7 16h10"/>',
+  traslado: '<path d="M4 7h15l-3-3M20 17H5l3 3"/>',
+  conteo: '<path d="M8 4h11v17H5V4h3zM8 4V2h8v2M8 10h8M8 14h8M8 18h5"/>',
 };
 const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[name] || I.check}</svg>`;
 ---
@@ -66,7 +77,7 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{title}</title>
     <meta name="description" content={description}>
-    <meta name="theme-color" content="#0B2E33">
+    <meta name="theme-color" content={themeColor}>
     <link rel="icon" href={`${BASE}favicon.svg`} type="image/svg+xml">
     <link rel="canonical" href={canonical}>
     <meta property="og:type" content="website">
@@ -80,6 +91,7 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
+    <div class={`site-theme theme-${variant}`}>
     <div class="progreso" aria-hidden="true"></div>
     <header class="nav">
       <div class="wrap navin">
@@ -89,6 +101,7 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
         <nav aria-label="Secciones">
           <a href="#modulos">Módulos</a>
           <a href="#ventajas">Ventajas</a>
+          <a href="#interactivo">{interactionLabel}</a>
           <a href="#probar">Probar</a>
         </nav>
         <a class="btn pri sm" href="#probar">Probar demo</a>
@@ -108,25 +121,79 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
             </div>
             <p class="nota entra" style="--d:.8s"><Fragment set:html={icon('check')} /> Demo con datos de ejemplo. Sin registrarte ni instalar nada.</p>
           </div>
-          <div class="herovis product-board">
-            <div class="pc product-window">
+          <div class="herovis product-board" id="interactivo">
+            <div class={`pc product-window ${variant}-window`}>
               <div class="pcbar"><i></i><i></i><i></i><span>{appName}</span></div>
-              <div class="product-preview">
-                <p class="eyebrow">Áreas de trabajo</p>
-                <div class="preview-grid">
-                  {modules.slice(0, 4).map((module) => (
-                    <div class="preview-module">
-                      <span class="preview-icon" set:html={icon(module.icon)} />
-                      <b>{module.title}</b>
-                      <span>{module.description}</span>
-                    </div>
-                  ))}
+              {variant === 'crm' && (
+                <div class="crm-preview">
+                  <div class="crm-heading"><div><span>VISTA DE EJEMPLO</span><h2>Embudo comercial</h2></div><b>3 etapas</b></div>
+                  <div class="crm-switcher" data-crm-switcher role="group" aria-label="Vistas del CRM">
+                    <button type="button" data-crm-button="embudo" aria-pressed="true">Embudo</button>
+                    <button type="button" data-crm-button="agenda" aria-pressed="false">Agenda</button>
+                    <button type="button" data-crm-button="equipo" aria-pressed="false">Equipo</button>
+                    <section class="crm-panel" data-crm-panel="embudo">
+                      <div class="crm-stages">
+                        <article><span>Contacto</span><b>01</b><div class="crm-deal"><i></i><span>Clínica del Parque<small>Reunión inicial</small></span></div></article>
+                        <article><span>Propuesta</span><b>02</b><div class="crm-deal"><i></i><span>Estudio Roca<small>Presupuesto enviado</small></span></div></article>
+                        <article><span>Negociación</span><b>01</b><div class="crm-deal"><i></i><span>Sur Equipamientos<small>Próximo paso: llamada</small></span></div></article>
+                      </div>
+                    </section>
+                    <section class="crm-panel" data-crm-panel="agenda" hidden>
+                      <div class="crm-agenda"><b>Hoy</b><span>09:30 <i>Llamada · Clínica del Parque</i></span><span>13:00 <i>Enviar propuesta · Estudio Roca</i></span><span>16:15 <i>Reunión · Sur Equipamientos</i></span></div>
+                    </section>
+                    <section class="crm-panel" data-crm-panel="equipo" hidden>
+                      <div class="crm-team"><span><i>LB</i><b>Laura Benítez<small>5 oportunidades activas</small></b><em>Seguimiento al día</em></span><span><i>MQ</i><b>Martín Quiroga<small>3 oportunidades activas</small></b><em>2 tareas próximas</em></span></div>
+                    </section>
+                  </div>
                 </div>
-                <div class="preview-footer"><Fragment set:html={icon('check')} /> Demo disponible para explorar</div>
-              </div>
+              )}
+              {variant === 'servia' && (
+                <div class="servia-preview">
+                  <div class="servia-ticket"><span>ORDEN DE MUESTRA</span><b>OT-2046</b><i>Equipo: Compresor industrial</i></div>
+                  <div class="servia-steps">
+                    <details open>
+                      <summary><i>01</i><b>Recepción</b><span>Registrada</span></summary>
+                      <p>Cliente y equipo vinculados a la orden.</p>
+                    </details>
+                    <details>
+                      <summary><i>02</i><b>Diagnóstico</b><span>En revisión</span></summary>
+                      <p>El técnico anota el problema y los repuestos necesarios.</p>
+                    </details>
+                    <details>
+                      <summary><i>03</i><b>Trabajo</b><span>Pendiente</span></summary>
+                      <p>Horas, materiales y avances quedan en el mismo historial.</p>
+                    </details>
+                    <details>
+                      <summary><i>04</i><b>Entrega y cobro</b><span>Pendiente</span></summary>
+                      <p>Al finalizar, se registra el cierre y el saldo del servicio.</p>
+                    </details>
+                  </div>
+                  <div class="servia-foot"><span>Presupuesto</span><b>Vinculado a la orden</b><Fragment set:html={icon('propuesta')} /></div>
+                </div>
+              )}
+              {variant === 'logistica' && (
+                <div class="logistica-preview" data-stock-map>
+                  <div class="warehouse-heading"><div><span>VISTA DE EJEMPLO</span><h2>Depósito central</h2></div><b><Fragment set:html={icon('deposito')} /> Pasillo A</b></div>
+                  <div class="warehouse-map" role="group" aria-label="Ubicaciones de muestra">
+                    <button type="button" class="stock-cell occupied selected" data-location="A-01" data-item="Cajas de archivo" data-stock="42" aria-pressed="true"><span>A-01</span><b>42</b></button>
+                    <button type="button" class="stock-cell low" data-location="A-02" data-item="Cinta de embalaje" data-stock="4" aria-pressed="false"><span>A-02</span><b>04</b></button>
+                    <button type="button" class="stock-cell occupied" data-location="A-03" data-item="Papel kraft" data-stock="18" aria-pressed="false"><span>A-03</span><b>18</b></button>
+                    <button type="button" class="stock-cell empty" data-location="A-04" data-item="Ubicación libre" data-stock="0" aria-pressed="false"><span>A-04</span><b>—</b></button>
+                    <button type="button" class="stock-cell occupied" data-location="B-01" data-item="Film stretch" data-stock="27" aria-pressed="false"><span>B-01</span><b>27</b></button>
+                    <button type="button" class="stock-cell occupied" data-location="B-02" data-item="Etiquetas térmicas" data-stock="9" aria-pressed="false"><span>B-02</span><b>09</b></button>
+                    <button type="button" class="stock-cell low" data-location="B-03" data-item="Guantes de trabajo" data-stock="2" aria-pressed="false"><span>B-03</span><b>02</b></button>
+                    <button type="button" class="stock-cell occupied" data-location="B-04" data-item="Cinta de embalaje" data-stock="31" aria-pressed="false"><span>B-04</span><b>31</b></button>
+                  </div>
+                  <div class="warehouse-detail" aria-live="polite">
+                    <span><i class="stock-dot"></i><b data-location-output>A-01 · Cajas de archivo</b></span>
+                    <strong><span data-stock-output>42</span> unidades</strong>
+                  </div>
+                  <div class="warehouse-legend"><span>Con stock</span><span>Stock bajo</span><span>Libre</span></div>
+                </div>
+              )}
             </div>
-            <div class="chip c1"><Fragment set:html={icon('check')} />Datos de ejemplo</div>
-            <div class="chip c2"><Fragment set:html={icon('check')} />Probala ahora</div>
+            <div class="chip c1"><Fragment set:html={icon(variant === 'crm' ? 'oportunidad' : variant === 'servia' ? 'orden' : 'deposito')} />{variant === 'crm' ? 'Seguimiento activo' : variant === 'servia' ? 'Orden conectada' : 'Stock por ubicación'}</div>
+            <div class="chip c2"><Fragment set:html={icon(variant === 'crm' ? 'agenda' : variant === 'servia' ? 'repuesto' : 'traslado')} />{variant === 'crm' ? 'Próximo paso' : variant === 'servia' ? 'Materiales y horas' : 'Movimientos trazables'}</div>
           </div>
         </div>
       </section>
@@ -209,33 +276,197 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
     <script>
       import '../scripts/efectos.ts';
     </script>
+    <script>
+      document.querySelectorAll('[data-crm-switcher]').forEach((switcher) => {
+        const buttons = switcher.querySelectorAll<HTMLButtonElement>('[data-crm-button]');
+        const panels = switcher.querySelectorAll<HTMLElement>('[data-crm-panel]');
+        buttons.forEach((button) => {
+          button.addEventListener('click', () => {
+            buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+            panels.forEach((panel) => {
+              panel.hidden = panel.dataset.crmPanel !== button.dataset.crmButton;
+            });
+          });
+        });
+      });
+
+      document.querySelectorAll('[data-stock-map]').forEach((map) => {
+        const cells = map.querySelectorAll<HTMLButtonElement>('[data-location]');
+        const locationOutput = map.querySelector<HTMLElement>('[data-location-output]');
+        const stockOutput = map.querySelector<HTMLElement>('[data-stock-output]');
+        if (!locationOutput || !stockOutput) return;
+        cells.forEach((cell) => {
+          cell.addEventListener('click', () => {
+            cells.forEach((item) => {
+              const selected = item === cell;
+              item.classList.toggle('selected', selected);
+              item.setAttribute('aria-pressed', String(selected));
+            });
+            locationOutput.textContent = `${cell.dataset.location || ''} · ${cell.dataset.item || ''}`;
+            stockOutput.textContent = cell.dataset.stock || '0';
+          });
+        });
+      });
+    </script>
+    </div>
   </body>
 </html>
 
 <style>
-  .product-preview { padding: clamp(20px, 4vw, 36px); background: #fff; color: #10201f; }
-  .product-window { transform: none; animation-name: sube; }
+  .site-theme { min-height: 100vh; background: var(--bg); color: var(--ink); }
+  .theme-crm {
+    --bg: #F3F6FC; --surface: #fff; --ink: #17243C; --muted: #596984; --line: #DEE5EF; --soft: #EEF3FA;
+    --side: #101D3B; --side2: #08152F; --side-ink: #F1F6FF; --side-muted: #A9BCDB;
+    --accent: #2563EB; --accent-soft: #DBEAFE; --mint: #93C5FD;
+  }
+  .theme-servia {
+    --bg: #F6F4FA; --surface: #fff; --ink: #211832; --muted: #6D6480; --line: #E6E0F0; --soft: #F0ECF5;
+    --side: #24143E; --side2: #160B2A; --side-ink: #F8F5FF; --side-muted: #C0B4D8;
+    --accent: #7C3AED; --accent-soft: #EDE9FE; --mint: #C4B5FD;
+  }
+  .theme-logistica {
+    --bg: #FBF7F1; --surface: #fff; --ink: #2B211B; --muted: #71645A; --line: #E9DED2; --soft: #F5ECE2;
+    --side: #29211B; --side2: #17120F; --side-ink: #FFF9F2; --side-muted: #D0BBA8;
+    --accent: #EA580C; --accent-soft: #FFEDD5; --mint: #FDBA74;
+  }
+  .theme-crm .nav { background: #101D3BEB; }
+  .theme-servia .nav { background: #24143EEB; }
+  .theme-logistica .nav { background: #29211BEB; }
+  .theme-crm .pastilla { color: #93C5FD; background: #2563EB18; border-color: #2563EB55; }
+  .theme-servia .pastilla { color: #C4B5FD; background: #7C3AED18; border-color: #7C3AED55; }
+  .theme-logistica .pastilla { color: #FDBA74; background: #EA580C18; border-color: #EA580C55; }
+  .theme-crm .hero.prod { background: radial-gradient(900px 480px at 92% 0%,#2563EB28,transparent 60%),radial-gradient(700px 420px at 0% 100%,#93C5FD30,transparent 60%),linear-gradient(180deg,#F7FAFF,#EAF0FC); }
+  .theme-servia .hero.prod { background: radial-gradient(900px 480px at 92% 0%,#7C3AED25,transparent 60%),radial-gradient(700px 420px at 0% 100%,#C4B5FD33,transparent 60%),linear-gradient(180deg,#FBFAFE,#EFEAF7); }
+  .theme-logistica .hero.prod { background: radial-gradient(#EA580C16 1px,transparent 1.3px) 0 0/24px 24px,radial-gradient(900px 480px at 92% 0%,#FDBA7448,transparent 60%),linear-gradient(180deg,#FFFCF8,#F6EDE2); }
+  .theme-crm .hero.prod::before { background: radial-gradient(closest-side,#2563EB35,#2563EB00); }
+  .theme-servia .hero.prod::before { background: radial-gradient(closest-side,#7C3AED35,#7C3AED00); }
+  .theme-logistica .hero.prod::before { background: radial-gradient(closest-side,#EA580C35,#EA580C00); }
+  .theme-crm .hero.prod::after { background: radial-gradient(460px circle at var(--hx,70%) var(--hy,30%),#2563EB18,transparent 70%); }
+  .theme-servia .hero.prod::after { background: radial-gradient(460px circle at var(--hx,70%) var(--hy,30%),#7C3AED18,transparent 70%); }
+  .theme-logistica .hero.prod::after { background: radial-gradient(460px circle at var(--hx,70%) var(--hy,30%),#EA580C18,transparent 70%); }
+  .theme-servia .heroin { grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); }
+  .theme-servia .herotxt { order: 2; }
+  .theme-servia .product-board { order: 1; }
+  .theme-servia .product-window { border-radius: 24px 8px; box-shadow: 0 34px 70px -32px #7C3AED66; }
+  .theme-servia .product-window .pcbar { background: #24143E; }
+  .theme-logistica .heroin { grid-template-columns: minmax(0,1fr) minmax(0,.96fr); }
+  .theme-crm .product-window { box-shadow: 0 34px 70px -32px #2563EB66; }
+  .theme-logistica .product-window { border-radius: 6px; box-shadow: 12px 12px 0 #EA580C22,0 30px 60px -28px #5C321D66; }
+  .theme-logistica .product-window .pcbar { background: #29211B; }
+  .theme-logistica .crm-preview,
+  .theme-logistica .servia-preview,
+  .theme-logistica .logistica-preview { border-radius: 0; }
+  .theme-crm .pie { background: #08152F; }
+  .theme-servia .pie { background: #160B2A; }
+  .theme-logistica .pie { background: #17120F; }
+
+  .product-window { width: 100%; overflow: hidden; border: 1px solid #0B2E3322; border-radius: 14px; background: var(--surface); animation-name: sube; }
   .product-window .pcbar { align-items: center; }
   .product-window .pcbar span { margin-left: auto; color: #c8dcd9; font-size: 12px; }
-  .product-preview .eyebrow { margin-bottom: 16px; }
-  .preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .preview-module { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-content: start; column-gap: 10px; min-height: 102px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
-  .preview-icon { display: grid; grid-row: span 2; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: var(--accent); background: var(--accent-soft); font-size: 19px; }
-  .preview-module b { align-self: end; font-size: 14px; }
-  .preview-module>span:last-child { color: var(--muted); font-size: 12px; line-height: 1.35; }
-  .preview-footer { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--muted); font-size: 13px; }
-  .preview-footer svg { color: var(--accent); }
-  .demo-frame { overflow: hidden; min-height: 680px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 24px 60px -32px #0B2E3380; }
+  .crm-preview,.servia-preview,.logistica-preview { min-height: 350px; padding: clamp(18px,3vw,30px); background: var(--surface); color: var(--ink); }
+  .crm-heading,.warehouse-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  .crm-heading>div>span,.warehouse-heading>div>span,.servia-ticket>span { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+  .crm-heading h2,.warehouse-heading h2 { margin-top: 4px; font-size: 19px; font-weight: 800; }
+  .crm-heading>b,.warehouse-heading>b { padding: 7px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 11px; white-space: nowrap; }
+  .warehouse-heading>b { display: flex; align-items: center; gap: 6px; }
+  .warehouse-heading>b svg { width: 15px; height: 15px; }
+  .crm-switcher { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .crm-switcher>button { padding: 8px 12px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .crm-switcher>button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .crm-panel[hidden] { display: none; }
+  .crm-stages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+  .crm-stages article { min-width: 0; padding: 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); }
+  .crm-stages article>span { display: block; overflow: hidden; color: var(--muted); font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+  .crm-stages article>b { display: block; margin: 3px 0 8px; font-size: 18px; }
+  .crm-deal { display: flex; gap: 6px; padding: 7px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+  .crm-deal>i { width: 3px; flex: none; border-radius: 3px; background: var(--accent); }
+  .crm-deal>span { min-width: 0; font-size: 10px; font-weight: 700; line-height: 1.3; }
+  .crm-deal small { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; font-weight: 500; }
+  .crm-agenda { display: grid; gap: 8px; }
+  .crm-agenda>b { margin-bottom: 2px; color: var(--muted); font-size: 11px; }
+  .crm-agenda>span { display: flex; gap: 10px; padding: 9px; border-left: 3px solid var(--accent); border-radius: 5px; background: var(--bg); font-size: 11px; font-weight: 700; }
+  .crm-agenda i { color: var(--ink); font-style: normal; font-weight: 600; }
+  .crm-team { display: grid; gap: 8px; }
+  .crm-team>span { display: flex; align-items: center; gap: 9px; padding: 9px; border: 1px solid var(--line); border-radius: 8px; }
+  .crm-team>span>i { display: grid; width: 31px; height: 31px; flex: none; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-style: normal; font-weight: 800; }
+  .crm-team b { font-size: 11px; }
+  .crm-team small { display: block; color: var(--muted); font-size: 9px; font-weight: 500; }
+  .crm-team em { margin-left: auto; color: var(--accent); font-size: 9px; font-style: normal; font-weight: 700; }
+
+  .theme-servia .servia-preview { padding: 22px 24px; }
+  .servia-ticket { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .servia-ticket>span { grid-column: 1/-1; }
+  .servia-ticket>b { font-size: 20px; letter-spacing: -.03em; }
+  .servia-ticket>i { align-self: center; color: var(--muted); font-size: 11px; font-style: normal; }
+  .servia-steps { position: relative; display: grid; gap: 3px; padding: 12px 0; }
+  .servia-steps details { position: relative; border-radius: 9px; }
+  .servia-steps details[open] { background: var(--bg); }
+  .servia-steps summary { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 9px; padding: 9px; cursor: pointer; list-style: none; }
+  .servia-steps summary::-webkit-details-marker { display: none; }
+  .servia-steps summary>i { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-style: normal; font-weight: 800; }
+  .servia-steps summary>b { font-size: 12px; }
+  .servia-steps summary>span { color: var(--muted); font-size: 10px; }
+  .servia-steps details[open] summary>span { color: var(--accent); font-weight: 700; }
+  .servia-steps details>p { margin: -2px 12px 10px 48px; color: var(--muted); font-size: 11px; }
+  .servia-foot { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 11px; }
+  .servia-foot>b { margin-left: auto; color: var(--ink); }
+  .servia-foot svg { width: 17px; height: 17px; }
+
+  .theme-logistica .logistica-preview { padding: 24px; }
+  .warehouse-map { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; padding: 14px; border: 1px dashed #D8C1AC; border-radius: 8px; background: repeating-linear-gradient(0deg,#FBF7F1,#FBF7F1 29px,#F4EBDD 30px); }
+  .stock-cell { display: flex; min-width: 0; min-height: 58px; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--ink); cursor: pointer; text-align: left; transition: transform .15s ease,border-color .15s ease,box-shadow .15s ease; }
+  .stock-cell:hover { transform: translateY(-2px); }
+  .stock-cell>span { color: var(--muted); font-size: 9px; font-weight: 700; }
+  .stock-cell>b { font-size: 15px; }
+  .stock-cell.occupied { border-bottom: 3px solid #16A36A; }
+  .stock-cell.low { border-bottom: 3px solid #EA580C; }
+  .stock-cell.empty { border-bottom: 3px solid #C8B9AA; color: var(--muted); }
+  .stock-cell.selected { outline: 2px solid var(--accent); outline-offset: 1px; box-shadow: 0 5px 15px -9px #EA580C; }
+  .warehouse-detail { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 13px; padding: 10px 12px; border-radius: 6px; background: #29211B; color: #FFF9F2; }
+  .warehouse-detail>span { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 10px; }
+  .warehouse-detail>span b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .warehouse-detail strong { flex: none; font-size: 11px; }
+  .stock-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #FDBA74; }
+  .warehouse-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; color: var(--muted); font-size: 9px; }
+  .warehouse-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .warehouse-legend span::before { width: 7px; height: 7px; border-radius: 2px; background: #16A36A; content: ""; }
+  .warehouse-legend span:nth-child(2)::before { background: #EA580C; }
+  .warehouse-legend span:nth-child(3)::before { background: #C8B9AA; }
+
+  .demo-frame { overflow: hidden; min-height: 680px; border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 16px; background: var(--surface); box-shadow: 0 24px 60px -32px #0B2E3380; }
   .demo-frame iframe { display: block; width: 100%; height: 680px; border: 0; background: var(--bg); }
   .demo-actions { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 18px; color: var(--muted); font-size: 14px; }
+  .theme-crm #modulos .fcard { border-top: 3px solid var(--accent); }
+  .theme-crm #ventajas { background: linear-gradient(135deg,#F3F6FC,#E8EFFD); }
+  .theme-servia #modulos .fcard { border-radius: 7px 18px 18px 18px; border-left: 3px solid var(--accent); }
+  .theme-servia #ventajas .vcard { background: #24143E; border-color: #3B285B; color: #F8F5FF; }
+  .theme-servia #ventajas .vcard p { color: #C0B4D8; }
+  .theme-servia #ventajas .vcard .fic { background: #7C3AED33; color: #C4B5FD; }
+  .theme-logistica #modulos .fcard { border-style: dashed; border-radius: 8px; }
+  .theme-logistica #ventajas { background: #F3E9DC; }
+  .theme-logistica #ventajas .vcard { border-radius: 8px; box-shadow: 0 4px 0 #EA580C20; }
+  .theme-crm .demo-frame { border-radius: 16px; }
+  .theme-servia .demo-frame { border-radius: 26px 8px 26px 8px; }
+  .theme-logistica .demo-frame { border-radius: 6px; box-shadow: 8px 8px 0 #EA580C22; }
+  @media (max-width: 980px) {
+    .theme-servia .heroin { grid-template-columns: 1fr; }
+    .theme-servia .herotxt,.theme-servia .product-board { order: initial; }
+  }
   @media (max-width: 720px) {
     .product-board { margin-top: 4px; }
-    .product-preview { padding: 18px; }
-    .preview-grid { gap: 8px; }
-    .preview-module { grid-template-columns: 30px minmax(0, 1fr); gap: 4px 8px; min-height: 96px; padding: 10px; }
-    .preview-icon { width: 30px; height: 30px; font-size: 16px; }
-    .preview-module b { font-size: 12px; }
-    .preview-module>span:last-child { font-size: 11px; }
+    .crm-preview,.servia-preview,.logistica-preview { min-height: 0; padding: 16px; }
+    .crm-stages { gap: 5px; }
+    .crm-stages article { padding: 6px; }
+    .crm-deal { padding: 5px; }
+    .crm-heading h2,.warehouse-heading h2 { font-size: 16px; }
+    .servia-ticket>b { font-size: 17px; }
+    .servia-ticket>i { font-size: 9px; }
+    .servia-steps summary { grid-template-columns: 27px 1fr auto; gap: 6px; padding: 7px 5px; }
+    .servia-steps summary>b { font-size: 11px; }
+    .servia-steps summary>span { font-size: 9px; }
+    .warehouse-map { gap: 6px; padding: 9px; }
+    .stock-cell { min-height: 50px; padding: 5px; }
+    .stock-cell>b { font-size: 13px; }
     .demo-frame { min-height: 620px; border-radius: 12px; }
     .demo-frame iframe { height: 620px; }
     .demo-actions { align-items: stretch; flex-direction: column; }

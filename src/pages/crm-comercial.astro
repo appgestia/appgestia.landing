@@ -5,20 +5,21 @@ const title = 'Trato CRM · Clientes, oportunidades y seguimiento comercial';
 const description = 'Conocé Trato CRM: clientes, embudo comercial, actividades, presupuestos, equipo y reportes para administrar las ventas.';
 const modules = [
   { icon: 'clientes', title: 'Clientes y contactos', description: 'Organizá prospectos, clientes y las personas de cada empresa.' },
-  { icon: 'embudo', title: 'Oportunidades', description: 'Seguí cada venta por etapas en el embudo comercial.' },
+  { icon: 'oportunidad', title: 'Oportunidades', description: 'Seguí cada venta por etapas en el embudo comercial.' },
   { icon: 'agenda', title: 'Actividades y agenda', description: 'Registrá llamadas, reuniones y próximos pasos.' },
-  { icon: 'presupuesto', title: 'Presupuestos', description: 'Prepará propuestas y mantené sus versiones e historial.' },
+  { icon: 'propuesta', title: 'Presupuestos', description: 'Prepará propuestas y mantené sus versiones e historial.' },
   { icon: 'equipo', title: 'Equipo comercial', description: 'Revisá el trabajo y los resultados de cada vendedor.' },
-  { icon: 'reporte', title: 'Reportes', description: 'Consultá ventas, conversión y desempeño comercial.' },
+  { icon: 'rendimiento', title: 'Reportes', description: 'Consultá ventas, conversión y desempeño comercial.' },
 ];
 const benefits = [
-  { icon: 'check', title: 'Arrancá con datos de muestra', description: 'Explorá fichas, oportunidades y actividades ya cargadas.' },
-  { icon: 'check', title: 'Probá distintos roles', description: 'Cambiá de usuario para ver cómo varían los permisos.' },
-  { icon: 'check', title: 'Sin instalación', description: 'La demo funciona desde el navegador en compu o celular.' },
-  { icon: 'check', title: 'Guardado local', description: 'Los cambios de prueba quedan en tu navegador.' },
+  { icon: 'oportunidad', title: 'Una venta, varios pasos', description: 'Mantené visibles las etapas y oportunidades que necesitan atención.' },
+  { icon: 'equipo', title: 'Trabajo en equipo', description: 'Recorré usuarios y permisos con los perfiles de demostración.' },
+  { icon: 'agenda', title: 'Seguimientos a mano', description: 'Consultá la agenda y registrá el próximo contacto.' },
+  { icon: 'rendimiento', title: 'Resultados claros', description: 'Mirá conversiones y actividad en los reportes.' },
 ];
 ---
 <Producto
+  variant="crm"
   appName={appName}
   category="Gestión comercial"
   title={title}
