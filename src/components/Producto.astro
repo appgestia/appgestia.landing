@@ -344,6 +344,15 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
           </div>
           <div class="demo-frame">
             <iframe src={demoUrl} title={`Demo interactiva de ${appName}`} loading="lazy"></iframe>
+            <div class="demo-mobile-launch">
+              <div class="demo-mobile-device">
+                <Image src={mobileScreenshot} alt={mobileAlt} loading="lazy" />
+              </div>
+              <div class="demo-mobile-copy">
+                <span>Demo en vivo</span>
+                <a class="btn pri" href={demoUrl} target="_blank" rel="noopener noreferrer">Abrir demo <Fragment set:html={icon('check')} /></a>
+              </div>
+            </div>
           </div>
           <div class="demo-actions">
             <span>La demo se abre con datos ficticios. Los cambios se guardan en este navegador.</span>
@@ -535,6 +544,7 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
 
   .demo-frame { overflow: hidden; min-height: 680px; border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 16px; background: var(--surface); box-shadow: 0 24px 60px -32px #0B2E3380; }
   .demo-frame iframe { display: block; width: 100%; height: 680px; border: 0; background: var(--bg); }
+  .demo-mobile-launch { display: none; }
   .demo-actions { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 18px; color: var(--muted); font-size: 14px; }
   .theme-crm #modulos .fcard { border-top: 3px solid var(--accent); }
   .theme-crm #ventajas { background: linear-gradient(135deg,#F3F6FC,#E8EFFD); }
@@ -551,11 +561,15 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
   @media (max-width: 980px) {
     .theme-servia .heroin { grid-template-columns: 1fr; }
     .theme-servia .herotxt,.theme-servia .product-board { order: initial; }
+    .theme-logistica .heroin { grid-template-columns: 1fr; }
   }
   @media (max-width: 720px) {
     .product-board { margin-top: 4px; }
     .crm-preview,.servia-preview,.logistica-preview { min-height: 0; padding: 16px; }
-    .crm-stages { gap: 5px; }
+    .crm-switcher { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 5px; }
+    .crm-switcher>button { min-width: 0; padding: 8px 4px; text-align: center; white-space: nowrap; }
+    .crm-switcher>.crm-panel { grid-column: 1/-1; width: 100%; min-width: 0; }
+    .crm-stages { grid-template-columns: 1fr; gap: 5px; }
     .crm-stages article { padding: 6px; }
     .crm-deal { padding: 5px; }
     .crm-heading h2,.warehouse-heading h2 { font-size: 16px; }
@@ -567,10 +581,17 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
     .warehouse-map { gap: 6px; padding: 9px; }
     .stock-cell { min-height: 50px; padding: 5px; }
     .stock-cell>b { font-size: 13px; }
-    .demo-frame { min-height: 620px; border-radius: 12px; }
-    .demo-frame iframe { height: 620px; }
+    .demo-frame { min-height: 0; border-radius: 12px; }
+    .demo-frame iframe { display: none; }
+    .demo-mobile-launch { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: 14px; min-height: 270px; padding: 18px; }
+    .demo-mobile-device { width: min(100%,120px); justify-self: center; overflow: hidden; padding: 5px; border: 1px solid #FFFFFF30; border-radius: 24px; background: #10131A; box-shadow: 0 12px 30px #0003; }
+    .demo-mobile-device img { display: block; width: 100%; height: auto; border-radius: 19px; }
+    .demo-mobile-copy { display: grid; justify-items: start; gap: 14px; min-width: 0; }
+    .demo-mobile-copy>span { color: var(--accent); font-size: 13px; font-weight: 800; }
+    .demo-mobile-copy .btn { width: 100%; justify-content: center; padding-inline: 10px; }
     .demo-actions { align-items: stretch; flex-direction: column; }
-    .demo-actions .btn { width: 100%; }
+    .demo-actions>span { text-align: center; }
+    .demo-actions .btn { display: none; }
   }
 
   .story-section { position: relative; overflow: hidden; }
@@ -701,13 +722,18 @@ const icon = (name: string) => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[
     .phone-scene { padding: 12px 8px 50px; }
     .phone-shell { width: min(100%,300px); height: auto; }
     .phone-float { right: 8px; bottom: 2px; }
-    .theme-crm #modulos .modules-crm { grid-template-columns: repeat(2,minmax(0,1fr)); }
-    .theme-crm #modulos .module-crm:nth-child(3n) { border-right: 1px solid var(--line); }
-    .theme-crm #modulos .module-crm:nth-child(2n) { border-right: 0; }
+    .theme-crm #modulos .modules-crm { grid-template-columns: 1fr; }
+    .theme-crm #modulos .module-crm { display: block; min-height: 0; padding: 18px 20px; border-right: 0; }
+    .theme-crm #modulos .module-crm:nth-child(n) { border-top: 1px solid var(--line); }
+    .theme-crm #modulos .module-crm:first-child { border-top: 3px solid var(--accent); }
+    .theme-crm #modulos .module-crm::before { margin: 0 0 10px; }
+    .theme-crm #modulos .module-crm .fic { margin: 0 0 10px; }
+    .theme-crm #modulos .module-crm p { margin-top: 6px; }
+    .theme-crm #ventajas .benefits-crm { grid-template-columns: 1fr; }
     .theme-servia #modulos .modules-servia { grid-template-columns: 1fr; }
     .theme-servia #modulos .module-servia { min-height: 0; }
-    .theme-logistica #modulos .modules-logistica { grid-template-columns: 1fr 1fr; }
-    .theme-logistica #modulos .module-logistica { min-height: 190px; }
+    .theme-logistica #modulos .modules-logistica { grid-template-columns: 1fr; }
+    .theme-logistica #modulos .module-logistica { min-height: 0; padding-top: 48px; }
     .theme-logistica #ventajas .benefits-logistica { grid-template-columns: 1fr; }
   }
   @media (max-width: 460px) {
