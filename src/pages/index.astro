@@ -167,18 +167,13 @@ const preguntas = [
           ))}
         </div>
         <div class="herovis vis-centro">
-          <div class="hero-project-view" data-project-view="gestia">
-            <div class="pc"><div class="pcbar"><i></i><i></i><i></i></div><Image src={panel} alt="Panel de gestión de Gestia" widths={[720, 1280, 1920]} sizes="(max-width: 980px) 92vw, 960px" loading="eager" /></div>
-            <div class="cel"><Image src={mVentas} alt="Gestia en el celular" widths={[260, 390]} sizes="200px" loading="eager" /></div>
-            <div class="chip c1"><Fragment set:html={svg(I.check)} />Presupuesto cerrado</div>
-            <div class="chip c2"><Fragment set:html={svg(I.check)} />Avances cada semana</div>
-          </div>
-          {productos.slice(1).map((producto) => (
-            <div class="hero-project-view" data-project-view={producto.id} hidden>
+          {productos.map((producto, i) => (
+            <div class="hero-project-view" data-project-view={producto.id} hidden={i !== 0}>
               <div class="pc"><div class="pcbar"><i></i><i></i><i></i></div><Image src={producto.desktopPreview} alt={`Panel de gestión de ${producto.nombre}`} widths={[720, 1248]} sizes="(max-width: 980px) 92vw, 960px" loading="eager" /></div>
               <div class="cel"><Image src={producto.mobilePreview} alt={`${producto.nombre} en el celular`} widths={[260, 390]} sizes="200px" loading="eager" /></div>
-              <div class="chip c1"><Fragment set:html={svg(I.check)} />Presupuesto cerrado</div>
-              <div class="chip c2"><Fragment set:html={svg(I.check)} />Avances cada semana</div>
+              {producto.incluye.slice(0, 2).map((cartel, index) => (
+                <div class={`chip c${index + 1}`}><Fragment set:html={svg(I.check)} />{cartel}</div>
+              ))}
             </div>
           ))}
         </div>
