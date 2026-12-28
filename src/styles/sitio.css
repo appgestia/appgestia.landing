@@ -53,7 +53,7 @@
 /* botones: relleno que sube al pasar el mouse (el corrimiento magnético lo pone el script) */
 .btn{position:relative;isolation:isolate;overflow:hidden;transition:transform .15s ease,background .15s ease,box-shadow .15s ease,translate .3s var(--ease)}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(101%);transition:transform .4s var(--ease)}
-.btn.pri::before{background:#0b6f68}
+.btn.pri::before{background:color-mix(in srgb,var(--accent) 76%,#000)}
 .btn.mint::before{background:#a8efc6}
 .btn.ghost::before{background:#ffffff1f}
 .btn.sec-link::before{background:var(--accent-soft)}

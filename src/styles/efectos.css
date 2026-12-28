@@ -3,7 +3,7 @@
 
 /* barra superior: se achica al bajar y marca la sección actual */
 .nav{transition:background .3s ease,box-shadow .3s ease}
-.nav.scrolled{background:#0B2E33f7;box-shadow:0 12px 30px -18px #000c}
+.nav.scrolled{background:color-mix(in srgb,var(--side) 96%,transparent);box-shadow:0 12px 30px -18px #000c}
 .navin{transition:height .3s var(--ease)}
 .nav.scrolled .navin{height:56px}
 .nav nav a{position:relative;transition:color .2s ease}
