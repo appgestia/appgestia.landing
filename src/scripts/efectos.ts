@@ -28,6 +28,31 @@ const alBajar = () => nav?.classList.toggle('scrolled', scrollY > 8);
 addEventListener('scroll', alBajar, { passive: true });
 alBajar();
 
+const projectColors: Record<string, string> = {
+  gestia: '#0B2E33',
+  trato: '#14234A',
+  servia: '#2C1A48',
+  almacen360: '#38251A',
+};
+const projectButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-project-select]')];
+const projectViews = [...document.querySelectorAll<HTMLElement>('[data-project-view]')];
+const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+projectButtons.forEach(button => button.addEventListener('click', () => {
+  const project = button.dataset.projectSelect;
+  const color = project ? projectColors[project] : undefined;
+  const view = projectViews.find(candidate => candidate.dataset.projectView === project);
+  if (!project || !color || !view) {
+    console.error('No se pudo cambiar el proyecto destacado: falta su tema o su vista.');
+    return;
+  }
+
+  document.documentElement.dataset.project = project;
+  projectButtons.forEach(candidate => candidate.setAttribute('aria-pressed', String(candidate === button)));
+  projectViews.forEach(candidate => { candidate.hidden = candidate !== view; });
+  themeColorMeta?.setAttribute('content', color);
+}));
+
 // el link de la sección que estás mirando queda marcado
 const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav nav a[href^="#"]')];
 const secs = links.map(a => document.querySelector<HTMLElement>(a.getAttribute('href')!)).filter((s): s is HTMLElement => !!s);

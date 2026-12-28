@@ -12,10 +12,10 @@
 .nav nav a.on{color:#fff}
 
 /* portada: luz que sigue al mouse y botón principal que respira */
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(460px circle at var(--hx,70%) var(--hy,30%),#7BE0A51f,transparent 70%);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(460px circle at var(--hx,70%) var(--hy,30%),color-mix(in srgb,var(--mint) 12%,transparent),transparent 70%);opacity:0;transition:opacity .5s ease;pointer-events:none}
 .hero:hover::after{opacity:1}
 .hero .btn.pri.lg{animation:brilla 3.2s ease-in-out 1.6s infinite}
-@keyframes brilla{50%{box-shadow:0 10px 34px -4px #0E8F86ee,0 0 0 7px #0E8F8622}}
+@keyframes brilla{50%{box-shadow:0 10px 34px -4px color-mix(in srgb,var(--accent) 90%,transparent),0 0 0 7px color-mix(in srgb,var(--accent) 14%,transparent)}}
 
 /* la portada de la página de Gestia: lo que ya tenía la otra */
 .herovis{transition:transform .6s var(--ease);will-change:transform}
@@ -31,7 +31,7 @@
 
 /* tarjetas: luz que sigue al mouse, ícono que se enciende y levantado suave */
 .fcard,.vcard{position:relative;overflow:hidden}
-.fcard::after,.vcard::after{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#0E8F8624,transparent 70%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.fcard::after,.vcard::after{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%);opacity:0;transition:opacity .3s ease;pointer-events:none}
 .fcard:hover::after,.vcard:hover::after{opacity:1}
 .fcard>*,.vcard>*{position:relative;z-index:1}
 .fic{transition:background .3s ease,color .3s ease,transform .4s var(--ease)}
@@ -63,7 +63,7 @@
   .faqs details[open]::details-content{block-size:auto}
 }
 .faqs details{transition:border-color .2s ease,box-shadow .2s ease}
-.faqs details:hover,.faqs details[open]{border-color:#0E8F8655;box-shadow:0 14px 34px -26px #0B2E3366}
+.faqs details:hover,.faqs details[open]{border-color:color-mix(in srgb,var(--accent) 35%,transparent);box-shadow:0 14px 34px -26px color-mix(in srgb,var(--side) 40%,transparent)}
 
 /* al pasar de una página a otra (navegadores que lo soportan) */
 @view-transition{navigation:auto}

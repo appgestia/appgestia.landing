@@ -5,6 +5,9 @@ import '../styles/sitio.css';
 import '../styles/efectos.css';
 import panel from '../assets/panel.png';
 import mVentas from '../assets/m-ventas.png';
+import tratoMobile from '../assets/trato-mobile.png';
+import serviaMobile from '../assets/servia-mobile.png';
+import almacen360Mobile from '../assets/almacen360-mobile.png';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const URL_SITIO = 'https://appgestia.github.io/appgestia.landing/';
@@ -51,38 +54,46 @@ const rubros = ['Comercios', 'Consultorios', 'Gastronomía', 'Distribuidoras', '
 
 const productos = [
   {
+    id: 'gestia',
     icon: 'tienda',
     categoria: 'Para comercios',
     nombre: 'Gestia',
     descripcion: 'Ventas, stock, caja y cuentas corrientes en un sistema simple para el día a día.',
     incluye: ['Ventas y stock', 'Caja y fiado', 'Compras y reportes'],
+    mobilePreview: mVentas,
     pagina: `${BASE}gestia/`,
     demo: APP,
   },
   {
+    id: 'trato',
     icon: 'crm',
     categoria: 'Gestión comercial',
     nombre: 'Trato CRM',
     descripcion: 'Clientes, oportunidades y seguimiento comercial conectados para que nada quede sin próximo paso.',
     incluye: ['Clientes y contactos', 'Embudo de ventas', 'Actividades y presupuestos'],
+    mobilePreview: tratoMobile,
     pagina: `${BASE}crm-comercial/`,
     demo: 'https://appgestia.github.io/CRM-Comercial/',
   },
   {
+    id: 'servia',
     icon: 'servicios',
     categoria: 'Servicios técnicos',
     nombre: 'Servia',
     descripcion: 'Órdenes de trabajo, equipos y técnicos con presupuestos, repuestos y cobros en el mismo lugar.',
     incluye: ['Órdenes de trabajo', 'Técnicos y equipos', 'Inventario y caja'],
+    mobilePreview: serviaMobile,
     pagina: `${BASE}gestion-servicios/`,
     demo: 'https://appgestia.github.io/Gestion-Servicios/',
   },
   {
+    id: 'almacen360',
     icon: 'logistica',
     categoria: 'Logística y depósitos',
     nombre: 'Almacén360',
     descripcion: 'Stock por depósito, compras, preparación de pedidos y transferencias con sus movimientos.',
     incluye: ['Depósitos y stock', 'Pedidos y transferencias', 'Inventario y movimientos'],
+    mobilePreview: almacen360Mobile,
     pagina: `${BASE}logistica-deposito/`,
     demo: 'https://appgestia.github.io/Logistica-Deposito/',
   },
@@ -96,7 +107,7 @@ const preguntas = [
 ];
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es" data-project="gestia">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -140,11 +151,37 @@ const preguntas = [
           <a class="btn pri lg" href={CONTACTO}>Contanos tu idea <Fragment set:html={svg(I.flecha)} /></a>
           <a class="btn ghost lg" href="#soluciones">Ver soluciones</a>
         </div>
+        <div class="hero-project-picker entra" role="group" aria-label="Elegí un proyecto para ver su vista" style="--d:.75s">
+          {productos.map((producto, i) => (
+            <button type="button" class="hero-project-choice" data-project-select={producto.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <Fragment set:html={svg(I[producto.icon as keyof typeof I])} />
+              {producto.nombre}
+            </button>
+          ))}
+        </div>
         <div class="herovis vis-centro">
-          <div class="pc"><div class="pcbar"><i></i><i></i><i></i></div><Image src={panel} alt="Gestia, uno de nuestros sistemas, en la compu" widths={[720, 1280, 1920]} sizes="(max-width: 980px) 92vw, 960px" loading="eager" /></div>
-          <div class="cel"><Image src={mVentas} alt="Gestia en el celular" widths={[260, 390]} sizes="200px" loading="eager" /></div>
-          <div class="chip c1"><Fragment set:html={svg(I.check)} />Presupuesto cerrado</div>
-          <div class="chip c2"><Fragment set:html={svg(I.check)} />Avances cada semana</div>
+          <div class="hero-project-view" data-project-view="gestia">
+            <div class="pc"><div class="pcbar"><i></i><i></i><i></i></div><Image src={panel} alt="Panel de gestión de Gestia" widths={[720, 1280, 1920]} sizes="(max-width: 980px) 92vw, 960px" loading="eager" /></div>
+            <div class="cel"><Image src={mVentas} alt="Gestia en el celular" widths={[260, 390]} sizes="200px" loading="eager" /></div>
+            <div class="chip c1"><Fragment set:html={svg(I.check)} />Presupuesto cerrado</div>
+            <div class="chip c2"><Fragment set:html={svg(I.check)} />Avances cada semana</div>
+          </div>
+          {productos.slice(1).map((producto) => (
+            <div class="hero-project-view hero-project-view--detail" data-project-view={producto.id} hidden>
+              <div class="hero-project-copy">
+                <p class="hero-project-category">{producto.categoria}</p>
+                <h2>{producto.nombre}</h2>
+                <p class="hero-project-description">{producto.descripcion}</p>
+                <ul class="hero-project-features">
+                  {producto.incluye.map((item) => <li>{item}</li>)}
+                </ul>
+                <a class="btn pri sm" href={producto.pagina}>Conocé {producto.nombre} <Fragment set:html={svg(I.flecha)} /></a>
+              </div>
+              <div class="hero-preview-phone">
+                <Image src={producto.mobilePreview} alt={`${producto.nombre}, vista de la app en un celular`} widths={[260, 390]} sizes="220px" loading="lazy" />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -251,12 +288,16 @@ const preguntas = [
 
   <footer class="pie">
     <div class="wrap piein">
-      <a class="marca" href={BASE}><img src={`${BASE}favicon.svg`} alt="" width="28" height="28"><b>gestia</b></a>
-      <p>Software a medida para pymes y comercios.</p>
-      <a href={`${BASE}gestia/`}>Gestia para comercios</a>
-      <a href={`${BASE}crm-comercial/`}>Trato CRM</a>
-      <a href={`${BASE}gestion-servicios/`}>Servia</a>
-      <a href={`${BASE}logistica-deposito/`}>Almacén360</a>
+      <div class="pie-brand">
+        <a class="marca" href={BASE}><img src={`${BASE}favicon.svg`} alt="" width="28" height="28"><b>gestia</b></a>
+        <p>Software a medida para pymes y comercios.</p>
+      </div>
+      <nav class="pie-nav" aria-label="Navegación del pie de página">
+        <a href="#soluciones">Soluciones</a>
+        <a href="#como">Cómo trabajamos</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
     </div>
   </footer>
 
@@ -267,9 +308,24 @@ const preguntas = [
 </html>
 
 <style>
+  .hero-project-picker { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 24px auto 0; }
+  .hero-project-choice { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 14px; border: 1px solid #ffffff30; border-radius: 999px; background: #ffffff0a; color: var(--side-muted); font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+  .hero-project-choice svg { width: 17px; height: 17px; }
+  .hero-project-choice:hover { transform: translateY(-2px); color: var(--side-ink); border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+  .hero-project-choice[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 8px 24px -12px var(--accent); }
+  .hero-project-view[hidden] { display: none; }
+  .hero-project-view--detail { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: center; gap: 40px; min-height: 480px; padding: 30px 52px; border: 1px solid #ffffff24; border-radius: 20px; color: var(--side-ink); background: radial-gradient(500px 320px at 90% 15%, color-mix(in srgb, var(--accent) 25%, transparent), transparent 70%), linear-gradient(145deg, var(--side), var(--side2)); box-shadow: 0 40px 80px -30px #000b; }
+  .hero-project-copy { max-width: 550px; }
+  .hero-project-category { margin-bottom: 12px; color: var(--mint); font-size: 13px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+  .hero-project-copy h2 { color: #fff; font-size: clamp(32px, 4vw, 48px); }
+  .hero-project-description { margin-top: 16px; color: var(--side-muted); font-size: clamp(16px, 1.7vw, 19px); }
+  .hero-project-features { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; padding: 0; list-style: none; }
+  .hero-project-features li { padding: 7px 11px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--side-ink); font-size: 13px; font-weight: 600; }
+  .hero-preview-phone { width: 220px; overflow: hidden; border: 7px solid #0a1a1c; border-radius: 29px; background: #0a1a1c; box-shadow: 0 30px 60px -20px #000b; }
+  .hero-preview-phone img { width: 100%; }
   .productos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .producto-card { display: flex; flex-direction: column; min-height: 100%; padding: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-  .producto-card:hover { transform: translateY(-3px); border-color: #0E8F8655; box-shadow: 0 18px 40px -24px #0B2E3355; }
+  .producto-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--side) 35%, transparent); }
   .producto-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
   .producto-top .fic { margin: 0; }
   .producto-categoria { padding: 5px 11px; border-radius: 999px; background: var(--soft); color: var(--muted); font-size: 12px; font-weight: 700; }
@@ -280,11 +336,19 @@ const preguntas = [
   .producto-card li svg { width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: var(--accent); color: #fff; }
   .producto-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
   .producto-acciones .btn { font-size: 14px; }
-  .producto-acciones .sec-link { border-color: #0E8F8655; color: var(--accent); }
+  .producto-acciones .sec-link { border-color: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--accent); }
   @media (max-width: 720px) {
+    .hero-project-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
+    .hero-project-choice { justify-content: center; padding-inline: 8px; font-size: 13px; }
+    .hero-project-view--detail { grid-template-columns: 1fr; gap: 26px; min-height: 0; padding: 28px 20px 24px; }
+    .hero-project-copy { text-align: center; }
+    .hero-project-features { justify-content: center; margin: 18px 0 22px; }
+    .hero-preview-phone { width: min(220px, 62vw); margin-inline: auto; }
     .productos-grid { grid-template-columns: 1fr; gap: 12px; }
     .producto-card { padding: 20px; }
     .producto-card>p { min-height: 0; }
     .producto-acciones .btn { flex: 1 1 100%; }
+    .piein { align-items: flex-start; flex-direction: column; gap: 18px; }
+    .pie-nav { gap: 12px 18px; }
   }
 </style>

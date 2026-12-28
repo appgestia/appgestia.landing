@@ -21,7 +21,7 @@
 
 /* portada: luz que se mueve de fondo, título palabra por palabra y el resto en cascada */
 .hero{position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;z-index:-1;left:-15%;top:-25%;width:min(70vw,820px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#0E8F8655,#0E8F8600);animation:deriva 12s ease-in-out infinite alternate;pointer-events:none}
+.hero::before{content:"";position:absolute;z-index:-1;left:-15%;top:-25%;width:min(70vw,820px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 34%,transparent),transparent);animation:deriva 12s ease-in-out infinite alternate;pointer-events:none}
 @keyframes deriva{to{transform:translate(55%,35%) scale(1.25)}}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .w>span{display:inline-block}
@@ -54,7 +54,7 @@
 .btn{position:relative;isolation:isolate;overflow:hidden;transition:transform .15s ease,background .15s ease,box-shadow .15s ease,translate .3s var(--ease)}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateY(101%);transition:transform .4s var(--ease)}
 .btn.pri::before{background:color-mix(in srgb,var(--accent) 76%,#000)}
-.btn.mint::before{background:#a8efc6}
+.btn.mint::before{background:color-mix(in srgb,var(--mint) 76%,#fff)}
 .btn.ghost::before{background:#ffffff1f}
 .btn.sec-link::before{background:var(--accent-soft)}
 .btn:hover::before{transform:none}
@@ -72,7 +72,7 @@
 
 .num{font-weight:800;font-size:20px}
 .showtxt .ctas{margin-top:28px}
-.btn.sec-link{color:var(--accent);border-color:#0E8F8655}
+.btn.sec-link{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
 .btn.sec-link:hover{background:var(--accent-soft)}
 .faq-sec{padding-top:0}
 @media (max-width:720px){.heroc{padding:56px 0 48px}}
