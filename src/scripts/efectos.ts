@@ -174,11 +174,14 @@ if (conMouse) {
   // portada: las capturas se inclinan hacia el mouse y una luz lo sigue
   const hero = document.querySelector<HTMLElement>('.hero');
   const vis = hero?.querySelector<HTMLElement>('.herovis');
+  const heroPlane = hero?.querySelector<HTMLElement>('.hero-plane');
   if (hero && vis) {
     hero.addEventListener('pointermove', e => {
       const r = hero.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       vis.style.transform = `perspective(1600px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg)`;
+      heroPlane?.style.setProperty('--px', String(x));
+      heroPlane?.style.setProperty('--py', String(y));
       hero.style.setProperty('--hx', `${e.clientX - r.left}px`);
       hero.style.setProperty('--hy', `${e.clientY - r.top}px`);
     });
