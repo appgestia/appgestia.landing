@@ -153,11 +153,21 @@ if (conMouse) {
   });
 
   // las tarjetas se iluminan donde pasa el mouse
-  document.querySelectorAll<HTMLElement>('.fcard, .vcard').forEach(c => {
+  document.querySelectorAll<HTMLElement>('.fcard, .vcard, .producto-card').forEach(c => {
     c.addEventListener('pointermove', e => {
       const r = c.getBoundingClientRect();
       c.style.setProperty('--mx', `${e.clientX - r.left}px`);
       c.style.setProperty('--my', `${e.clientY - r.top}px`);
+      if (c.matches('.producto-card')) {
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        c.style.setProperty('--rx', `${-y * 3}deg`);
+        c.style.setProperty('--ry', `${x * 3}deg`);
+      }
+    });
+    c.addEventListener('pointerleave', () => {
+      c.style.removeProperty('--rx');
+      c.style.removeProperty('--ry');
     });
   });
 
